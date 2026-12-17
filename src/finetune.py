@@ -1,4 +1,4 @@
-"""Fine-tune whole backbones from their linear probe, with the learning rate chosen inside the labelled subset."""
+"""Fine-tune whole backbones from their linear probe, with the learning rate chosen inside the labelled subset of seed 0."""
 
 import argparse
 import json
