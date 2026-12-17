@@ -20,7 +20,8 @@ def blobs(n: int, dim: int, n_classes: int, seed: int = 0) -> tuple[np.ndarray, 
 def test_gpu_fit_equals_cpu_fit(C: float) -> None:
     x, y = blobs(1500, 20, 5)
     gpu = fit_logreg(x[:1000], y[:1000], C)
-    cpu = LogisticRegression(C=C, max_iter=1000).fit(x[:1000].astype(np.float64), y[:1000])
+    cpu = LogisticRegression(C=C, max_iter=1000, tol=1e-4 / 1000)
+    cpu.fit(x[:1000].astype(np.float64), y[:1000])
     np.testing.assert_allclose(gpu.model.coef_.cpu().numpy(), cpu.coef_, atol=1e-5)
     np.testing.assert_array_equal(gpu.predict(x[1000:]), cpu.predict(x[1000:].astype(np.float64)))
 
@@ -105,3 +106,18 @@ def test_knn_equals_direct_implementation() -> None:
         for i, row in enumerate(order[:, :k]):
             votes = np.bincount(train_y[row], softmax(similarity[i, row] / 0.07), minlength=6)
             assert predictions[k][i] == votes.argmax()
+
+
+def test_solver_reaches_the_optimum_of_the_summed_loss() -> None:
+    rng = np.random.default_rng(0)
+    y = np.repeat(np.arange(10), 1000)
+    x = (rng.normal(size=(10, 64))[y] + 3 * rng.normal(size=(len(y), 64))).astype(np.float32)
+    C = 1.0
+
+    model = fit_logreg(x, y, C).model
+    coef, intercept = model.coef_.cpu().numpy(), model.intercept_.cpu().numpy()
+    logits = x @ coef.T + intercept
+    residual = np.exp(logits - logits.max(1, keepdims=True))
+    residual = residual / residual.sum(1, keepdims=True) - np.eye(10)[y]
+
+    assert np.abs(residual.T @ x + coef / C).max() < 1e-2

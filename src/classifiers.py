@@ -22,6 +22,9 @@ from metrics import Metric, score
 from splits import holdout
 
 MAX_ITER = 1000  # CLIP Appendix A.3; dinov2/eval/log_regression.py
+# scikit-learn 0.23 (2020) minimised the summed loss and stopped at a gradient of 1e-4. Version 1.9
+# minimises the mean loss, where that tolerance stops long before convergence on large training sets.
+GRADIENT_TOLERANCE = 1e-4
 HOLDOUT_FRACTION = 0.1
 MAX_FOLDS = 5
 KNN_TEMPERATURE = 0.07  # dinov2/eval/knn.py
@@ -49,7 +52,7 @@ class LogReg:
 
 def fit_logreg(x: np.ndarray, y: np.ndarray, C: float) -> LogReg:
     with sklearn.config_context(array_api_dispatch=True):
-        model = LogisticRegression(C=C, max_iter=MAX_ITER)
+        model = LogisticRegression(C=C, max_iter=MAX_ITER, tol=GRADIENT_TOLERANCE / len(x))
         model.fit(_to_gpu(x), torch.tensor(y, device="cuda"))
     return LogReg(model, hit_max_iter=int(model.n_iter_.max()) >= MAX_ITER)
 
