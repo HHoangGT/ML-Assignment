@@ -7,8 +7,8 @@
     "patch_mean": 768
   },
   "images": 10333,
-  "seconds": 43.1,
-  "images_per_second": 239.5,
+  "seconds": 77.6,
+  "images_per_second": 133.2,
   "peak_gpu_memory_mib": 2601,
   "gpu": "NVIDIA RTX A6000"
 }

@@ -1,0 +1,501 @@
+arm,seed,class,train_images,test_images,test_sessions,test_images_with_burst_in_train,test_images_in_held_out_sessions
+image_plain,0,bacterial leaf blight,377,94,13,52,9
+image_plain,0,bacterial leaf streak,304,76,8,51,15
+image_plain,0,bacterial panicle blight,269,67,8,19,11
+image_plain,0,blast,1382,346,21,198,77
+image_plain,0,brown spot,762,191,15,123,21
+image_plain,0,dead heart,1143,286,15,121,62
+image_plain,0,downy mildew,494,124,13,96,24
+image_plain,0,hispa,1271,318,18,245,115
+image_plain,0,normal,1399,350,15,240,50
+image_plain,0,tungro,864,216,15,128,33
+image,0,bacterial leaf blight,408,63,11,26,8
+image,0,bacterial leaf streak,311,69,8,38,11
+image,0,bacterial panicle blight,271,65,8,26,11
+image,0,blast,1373,355,20,180,66
+image,0,brown spot,835,118,13,75,15
+image,0,dead heart,1109,320,17,131,76
+image,0,downy mildew,516,102,10,71,24
+image,0,hispa,1057,532,20,399,176
+image,0,normal,1478,271,15,178,41
+image,0,tungro,920,160,13,95,21
+burst,0,bacterial leaf blight,408,63,7,0,9
+burst,0,bacterial leaf streak,311,69,8,0,20
+burst,0,bacterial panicle blight,271,65,7,0,9
+burst,0,blast,1373,355,18,0,90
+burst,0,brown spot,835,118,11,0,11
+burst,0,dead heart,1109,320,17,0,76
+burst,0,downy mildew,516,102,12,0,19
+burst,0,hispa,1057,532,18,0,223
+burst,0,normal,1478,271,15,0,106
+burst,0,tungro,920,160,9,0,23
+session,0,bacterial leaf blight,408,63,3,0,63
+session,0,bacterial leaf streak,311,69,1,0,69
+session,0,bacterial panicle blight,271,65,2,0,65
+session,0,blast,1373,355,7,0,355
+session,0,brown spot,835,118,4,0,118
+session,0,dead heart,1109,320,4,0,320
+session,0,downy mildew,516,102,3,0,102
+session,0,hispa,1057,532,5,0,532
+session,0,normal,1478,271,3,0,271
+session,0,tungro,920,160,4,0,160
+session_tuned_by_session,0,bacterial leaf blight,408,63,3,0,63
+session_tuned_by_session,0,bacterial leaf streak,311,69,1,0,69
+session_tuned_by_session,0,bacterial panicle blight,271,65,2,0,65
+session_tuned_by_session,0,blast,1373,355,7,0,355
+session_tuned_by_session,0,brown spot,835,118,4,0,118
+session_tuned_by_session,0,dead heart,1109,320,4,0,320
+session_tuned_by_session,0,downy mildew,516,102,3,0,102
+session_tuned_by_session,0,hispa,1057,532,5,0,532
+session_tuned_by_session,0,normal,1478,271,3,0,271
+session_tuned_by_session,0,tungro,920,160,4,0,160
+image_plain,1,bacterial leaf blight,377,94,12,40,28
+image_plain,1,bacterial leaf streak,304,76,8,42,16
+image_plain,1,bacterial panicle blight,269,67,7,17,7
+image_plain,1,blast,1382,346,20,175,32
+image_plain,1,brown spot,762,191,15,130,41
+image_plain,1,dead heart,1143,286,16,137,26
+image_plain,1,downy mildew,494,124,13,83,23
+image_plain,1,hispa,1271,318,18,246,38
+image_plain,1,normal,1399,350,15,223,171
+image_plain,1,tungro,864,216,12,134,57
+image,1,bacterial leaf blight,320,151,12,69,47
+image,1,bacterial leaf streak,303,77,8,50,15
+image,1,bacterial panicle blight,293,43,8,16,1
+image,1,blast,1532,196,19,107,13
+image,1,brown spot,791,162,14,106,25
+image,1,dead heart,1279,150,14,67,15
+image,1,downy mildew,487,131,13,100,27
+image,1,hispa,1440,149,19,117,13
+image,1,normal,1013,736,17,462,298
+image,1,tungro,760,320,15,188,83
+burst,1,bacterial leaf blight,320,151,12,0,40
+burst,1,bacterial leaf streak,303,77,7,0,15
+burst,1,bacterial panicle blight,293,43,5,0,9
+burst,1,blast,1532,196,17,0,47
+burst,1,brown spot,791,162,11,0,16
+burst,1,dead heart,1279,150,15,0,11
+burst,1,downy mildew,487,131,13,0,32
+burst,1,hispa,1440,149,15,0,45
+burst,1,normal,1013,736,17,0,371
+burst,1,tungro,760,320,13,0,97
+session,1,bacterial leaf blight,320,151,3,0,151
+session,1,bacterial leaf streak,303,77,2,0,77
+session,1,bacterial panicle blight,293,43,2,0,43
+session,1,blast,1532,196,4,0,196
+session,1,brown spot,791,162,2,0,162
+session,1,dead heart,1279,150,3,0,150
+session,1,downy mildew,487,131,2,0,131
+session,1,hispa,1440,149,3,0,149
+session,1,normal,1013,736,4,0,736
+session,1,tungro,760,320,3,0,320
+session_tuned_by_session,1,bacterial leaf blight,320,151,3,0,151
+session_tuned_by_session,1,bacterial leaf streak,303,77,2,0,77
+session_tuned_by_session,1,bacterial panicle blight,293,43,2,0,43
+session_tuned_by_session,1,blast,1532,196,4,0,196
+session_tuned_by_session,1,brown spot,791,162,2,0,162
+session_tuned_by_session,1,dead heart,1279,150,3,0,150
+session_tuned_by_session,1,downy mildew,487,131,2,0,131
+session_tuned_by_session,1,hispa,1440,149,3,0,149
+session_tuned_by_session,1,normal,1013,736,4,0,736
+session_tuned_by_session,1,tungro,760,320,3,0,320
+image_plain,2,bacterial leaf blight,377,94,13,42,13
+image_plain,2,bacterial leaf streak,304,76,8,50,3
+image_plain,2,bacterial panicle blight,269,67,8,21,27
+image_plain,2,blast,1382,346,19,179,58
+image_plain,2,brown spot,762,191,15,129,10
+image_plain,2,dead heart,1143,286,16,133,64
+image_plain,2,downy mildew,494,124,12,93,37
+image_plain,2,hispa,1271,318,19,254,82
+image_plain,2,normal,1399,350,15,234,78
+image_plain,2,tungro,864,216,14,122,30
+image,2,bacterial leaf blight,381,90,12,40,18
+image,2,bacterial leaf streak,335,45,7,26,3
+image,2,bacterial panicle blight,176,160,9,48,76
+image,2,blast,1422,306,21,159,57
+image,2,brown spot,867,86,14,50,12
+image,2,dead heart,1028,401,17,175,111
+image,2,downy mildew,435,183,13,133,55
+image,2,hispa,1216,373,20,293,89
+image,2,normal,1378,371,14,252,70
+image,2,tungro,943,137,14,81,18
+burst,2,bacterial leaf blight,381,90,11,0,15
+burst,2,bacterial leaf streak,335,45,7,0,11
+burst,2,bacterial panicle blight,176,160,9,0,64
+burst,2,blast,1422,306,19,0,31
+burst,2,brown spot,867,86,10,0,6
+burst,2,dead heart,1028,401,16,0,104
+burst,2,downy mildew,435,183,13,0,55
+burst,2,hispa,1216,373,17,0,37
+burst,2,normal,1378,371,16,0,72
+burst,2,tungro,943,137,10,0,2
+session,2,bacterial leaf blight,381,90,3,0,90
+session,2,bacterial leaf streak,335,45,3,0,45
+session,2,bacterial panicle blight,176,160,5,0,160
+session,2,blast,1422,306,6,0,306
+session,2,brown spot,867,86,4,0,86
+session,2,dead heart,1028,401,5,0,401
+session,2,downy mildew,435,183,4,0,183
+session,2,hispa,1216,373,7,0,373
+session,2,normal,1378,371,7,0,371
+session,2,tungro,943,137,5,0,137
+session_tuned_by_session,2,bacterial leaf blight,381,90,3,0,90
+session_tuned_by_session,2,bacterial leaf streak,335,45,3,0,45
+session_tuned_by_session,2,bacterial panicle blight,176,160,5,0,160
+session_tuned_by_session,2,blast,1422,306,6,0,306
+session_tuned_by_session,2,brown spot,867,86,4,0,86
+session_tuned_by_session,2,dead heart,1028,401,5,0,401
+session_tuned_by_session,2,downy mildew,435,183,4,0,183
+session_tuned_by_session,2,hispa,1216,373,7,0,373
+session_tuned_by_session,2,normal,1378,371,7,0,371
+session_tuned_by_session,2,tungro,943,137,5,0,137
+image_plain,3,bacterial leaf blight,377,94,13,43,33
+image_plain,3,bacterial leaf streak,304,76,8,39,30
+image_plain,3,bacterial panicle blight,269,67,8,18,6
+image_plain,3,blast,1382,346,22,168,29
+image_plain,3,brown spot,762,191,14,124,39
+image_plain,3,dead heart,1143,286,14,123,65
+image_plain,3,downy mildew,494,124,12,91,13
+image_plain,3,hispa,1271,318,20,252,109
+image_plain,3,normal,1399,350,17,239,31
+image_plain,3,tungro,864,216,15,122,42
+image,3,bacterial leaf blight,282,189,14,75,81
+image,3,bacterial leaf streak,211,169,8,100,81
+image,3,bacterial panicle blight,301,35,7,16,3
+image,3,blast,1523,205,20,114,25
+image,3,brown spot,739,214,13,132,47
+image,3,dead heart,1136,293,16,132,50
+image,3,downy mildew,558,60,11,48,5
+image,3,hispa,1115,474,19,362,128
+image,3,normal,1613,136,12,92,7
+image,3,tungro,862,218,15,124,43
+burst,3,bacterial leaf blight,282,189,13,0,86
+burst,3,bacterial leaf streak,211,169,8,0,63
+burst,3,bacterial panicle blight,301,35,5,0,8
+burst,3,blast,1523,205,17,0,9
+burst,3,brown spot,739,214,13,0,30
+burst,3,dead heart,1136,293,14,0,52
+burst,3,downy mildew,558,60,7,0,1
+burst,3,hispa,1115,474,20,0,92
+burst,3,normal,1613,136,12,0,7
+burst,3,tungro,862,218,11,0,36
+session,3,bacterial leaf blight,282,189,5,0,189
+session,3,bacterial leaf streak,211,169,1,0,169
+session,3,bacterial panicle blight,301,35,1,0,35
+session,3,blast,1523,205,6,0,205
+session,3,brown spot,739,214,2,0,214
+session,3,dead heart,1136,293,5,0,293
+session,3,downy mildew,558,60,2,0,60
+session,3,hispa,1115,474,6,0,474
+session,3,normal,1613,136,5,0,136
+session,3,tungro,862,218,5,0,218
+session_tuned_by_session,3,bacterial leaf blight,282,189,5,0,189
+session_tuned_by_session,3,bacterial leaf streak,211,169,1,0,169
+session_tuned_by_session,3,bacterial panicle blight,301,35,1,0,35
+session_tuned_by_session,3,blast,1523,205,6,0,205
+session_tuned_by_session,3,brown spot,739,214,2,0,214
+session_tuned_by_session,3,dead heart,1136,293,5,0,293
+session_tuned_by_session,3,downy mildew,558,60,2,0,60
+session_tuned_by_session,3,hispa,1115,474,6,0,474
+session_tuned_by_session,3,normal,1613,136,5,0,136
+session_tuned_by_session,3,tungro,862,218,5,0,218
+image_plain,4,bacterial leaf blight,377,94,13,46,45
+image_plain,4,bacterial leaf streak,304,76,8,45,3
+image_plain,4,bacterial panicle blight,269,67,8,19,6
+image_plain,4,blast,1382,346,21,190,21
+image_plain,4,brown spot,762,191,15,110,44
+image_plain,4,dead heart,1143,286,16,127,51
+image_plain,4,downy mildew,494,124,12,99,20
+image_plain,4,hispa,1271,318,18,245,125
+image_plain,4,normal,1399,350,15,227,53
+image_plain,4,tungro,864,216,16,126,38
+image,4,bacterial leaf blight,276,195,14,86,83
+image,4,bacterial leaf streak,357,23,7,17,4
+image,4,bacterial panicle blight,285,51,9,21,8
+image,4,blast,1595,133,20,82,14
+image,4,brown spot,744,209,15,142,55
+image,4,dead heart,1171,258,14,117,54
+image,4,downy mildew,537,81,11,61,10
+image,4,hispa,991,598,20,432,222
+image,4,normal,1464,285,14,188,49
+image,4,tungro,892,188,15,107,37
+burst,4,bacterial leaf blight,276,195,11,0,110
+burst,4,bacterial leaf streak,357,23,6,0,1
+burst,4,bacterial panicle blight,285,51,7,0,9
+burst,4,blast,1595,133,15,0,12
+burst,4,brown spot,744,209,13,0,59
+burst,4,dead heart,1171,258,16,0,43
+burst,4,downy mildew,537,81,12,0,9
+burst,4,hispa,991,598,18,0,250
+burst,4,normal,1464,285,14,0,19
+burst,4,tungro,892,188,14,0,34
+session,4,bacterial leaf blight,276,195,3,0,195
+session,4,bacterial leaf streak,357,23,2,0,23
+session,4,bacterial panicle blight,285,51,3,0,51
+session,4,blast,1595,133,5,0,133
+session,4,brown spot,744,209,3,0,209
+session,4,dead heart,1171,258,5,0,258
+session,4,downy mildew,537,81,3,0,81
+session,4,hispa,991,598,6,0,598
+session,4,normal,1464,285,7,0,285
+session,4,tungro,892,188,4,0,188
+session_tuned_by_session,4,bacterial leaf blight,276,195,3,0,195
+session_tuned_by_session,4,bacterial leaf streak,357,23,2,0,23
+session_tuned_by_session,4,bacterial panicle blight,285,51,3,0,51
+session_tuned_by_session,4,blast,1595,133,5,0,133
+session_tuned_by_session,4,brown spot,744,209,3,0,209
+session_tuned_by_session,4,dead heart,1171,258,5,0,258
+session_tuned_by_session,4,downy mildew,537,81,3,0,81
+session_tuned_by_session,4,hispa,991,598,6,0,598
+session_tuned_by_session,4,normal,1464,285,7,0,285
+session_tuned_by_session,4,tungro,892,188,4,0,188
+image_plain,5,bacterial leaf blight,377,94,12,48,11
+image_plain,5,bacterial leaf streak,304,76,8,53,23
+image_plain,5,bacterial panicle blight,269,67,8,26,20
+image_plain,5,blast,1382,346,21,189,73
+image_plain,5,brown spot,762,191,14,108,18
+image_plain,5,dead heart,1143,286,16,142,87
+image_plain,5,downy mildew,494,124,13,91,36
+image_plain,5,hispa,1271,318,20,241,78
+image_plain,5,normal,1399,350,15,225,57
+image_plain,5,tungro,864,216,15,128,21
+image,5,bacterial leaf blight,405,66,7,24,11
+image,5,bacterial leaf streak,279,101,8,65,28
+image,5,bacterial panicle blight,255,81,9,28,24
+image,5,blast,1373,355,21,194,72
+image,5,brown spot,875,78,14,52,9
+image,5,dead heart,1029,400,17,180,122
+image,5,downy mildew,469,149,12,118,29
+image,5,hispa,1184,405,19,292,89
+image,5,normal,1461,288,16,185,50
+image,5,tungro,1015,65,13,42,2
+burst,5,bacterial leaf blight,405,66,10,0,6
+burst,5,bacterial leaf streak,279,101,8,0,29
+burst,5,bacterial panicle blight,255,81,7,0,28
+burst,5,blast,1373,355,18,0,83
+burst,5,brown spot,875,78,10,0,9
+burst,5,dead heart,1029,400,16,0,109
+burst,5,downy mildew,469,149,11,0,26
+burst,5,hispa,1184,405,18,0,82
+burst,5,normal,1461,288,15,0,38
+burst,5,tungro,1015,65,8,0,8
+session,5,bacterial leaf blight,405,66,3,0,66
+session,5,bacterial leaf streak,279,101,3,0,101
+session,5,bacterial panicle blight,255,81,4,0,81
+session,5,blast,1373,355,7,0,355
+session,5,brown spot,875,78,3,0,78
+session,5,dead heart,1029,400,6,0,400
+session,5,downy mildew,469,149,3,0,149
+session,5,hispa,1184,405,4,0,405
+session,5,normal,1461,288,5,0,288
+session,5,tungro,1015,65,2,0,65
+session_tuned_by_session,5,bacterial leaf blight,405,66,3,0,66
+session_tuned_by_session,5,bacterial leaf streak,279,101,3,0,101
+session_tuned_by_session,5,bacterial panicle blight,255,81,4,0,81
+session_tuned_by_session,5,blast,1373,355,7,0,355
+session_tuned_by_session,5,brown spot,875,78,3,0,78
+session_tuned_by_session,5,dead heart,1029,400,6,0,400
+session_tuned_by_session,5,downy mildew,469,149,3,0,149
+session_tuned_by_session,5,hispa,1184,405,4,0,405
+session_tuned_by_session,5,normal,1461,288,5,0,288
+session_tuned_by_session,5,tungro,1015,65,2,0,65
+image_plain,6,bacterial leaf blight,377,94,11,41,9
+image_plain,6,bacterial leaf streak,304,76,8,51,13
+image_plain,6,bacterial panicle blight,269,67,8,22,12
+image_plain,6,blast,1382,346,22,192,27
+image_plain,6,brown spot,762,191,15,118,15
+image_plain,6,dead heart,1143,286,17,131,19
+image_plain,6,downy mildew,494,124,13,86,35
+image_plain,6,hispa,1271,318,19,253,35
+image_plain,6,normal,1399,350,13,218,144
+image_plain,6,tungro,864,216,14,128,78
+image,6,bacterial leaf blight,413,58,13,31,8
+image,6,bacterial leaf streak,302,78,8,46,19
+image,6,bacterial panicle blight,273,63,8,18,14
+image,6,blast,1610,118,19,58,7
+image,6,brown spot,859,94,13,70,10
+image,6,dead heart,1310,119,15,56,9
+image,6,downy mildew,414,204,12,145,75
+image,6,hispa,1407,182,18,142,28
+image,6,normal,1026,723,17,459,283
+image,6,tungro,725,355,16,208,124
+burst,6,bacterial leaf blight,413,58,9,0,13
+burst,6,bacterial leaf streak,302,78,7,0,24
+burst,6,bacterial panicle blight,273,63,6,0,7
+burst,6,blast,1610,118,16,0,9
+burst,6,brown spot,859,94,10,0,17
+burst,6,dead heart,1310,119,12,0,12
+burst,6,downy mildew,414,204,12,0,69
+burst,6,hispa,1407,182,15,0,26
+burst,6,normal,1026,723,17,0,307
+burst,6,tungro,725,355,14,0,82
+session,6,bacterial leaf blight,413,58,3,0,58
+session,6,bacterial leaf streak,302,78,2,0,78
+session,6,bacterial panicle blight,273,63,1,0,63
+session,6,blast,1610,118,3,0,118
+session,6,brown spot,859,94,3,0,94
+session,6,dead heart,1310,119,3,0,119
+session,6,downy mildew,414,204,2,0,204
+session,6,hispa,1407,182,3,0,182
+session,6,normal,1026,723,3,0,723
+session,6,tungro,725,355,3,0,355
+session_tuned_by_session,6,bacterial leaf blight,413,58,3,0,58
+session_tuned_by_session,6,bacterial leaf streak,302,78,2,0,78
+session_tuned_by_session,6,bacterial panicle blight,273,63,1,0,63
+session_tuned_by_session,6,blast,1610,118,3,0,118
+session_tuned_by_session,6,brown spot,859,94,3,0,94
+session_tuned_by_session,6,dead heart,1310,119,3,0,119
+session_tuned_by_session,6,downy mildew,414,204,2,0,204
+session_tuned_by_session,6,hispa,1407,182,3,0,182
+session_tuned_by_session,6,normal,1026,723,3,0,723
+session_tuned_by_session,6,tungro,725,355,3,0,355
+image_plain,7,bacterial leaf blight,377,94,14,40,48
+image_plain,7,bacterial leaf streak,304,76,7,52,6
+image_plain,7,bacterial panicle blight,269,67,9,26,13
+image_plain,7,blast,1382,346,20,182,43
+image_plain,7,brown spot,762,191,15,121,43
+image_plain,7,dead heart,1143,286,16,142,55
+image_plain,7,downy mildew,494,124,13,87,24
+image_plain,7,hispa,1271,318,18,246,99
+image_plain,7,normal,1399,350,13,246,54
+image_plain,7,tungro,864,216,13,137,29
+image,7,bacterial leaf blight,252,219,13,86,95
+image,7,bacterial leaf streak,338,42,6,25,5
+image,7,bacterial panicle blight,287,49,9,18,11
+image,7,blast,1528,200,17,101,19
+image,7,brown spot,687,266,15,168,82
+image,7,dead heart,1193,236,17,104,33
+image,7,downy mildew,495,123,12,90,25
+image,7,hispa,1078,511,20,388,158
+image,7,normal,1510,239,16,154,34
+image,7,tungro,919,161,16,97,26
+burst,7,bacterial leaf blight,252,219,13,0,107
+burst,7,bacterial leaf streak,338,42,7,0,6
+burst,7,bacterial panicle blight,287,49,7,0,2
+burst,7,blast,1528,200,15,0,6
+burst,7,brown spot,687,266,14,0,101
+burst,7,dead heart,1193,236,16,0,39
+burst,7,downy mildew,495,123,11,0,18
+burst,7,hispa,1078,511,20,0,140
+burst,7,normal,1510,239,13,0,26
+burst,7,tungro,919,161,6,0,38
+session,7,bacterial leaf blight,252,219,4,0,219
+session,7,bacterial leaf streak,338,42,2,0,42
+session,7,bacterial panicle blight,287,49,3,0,49
+session,7,blast,1528,200,5,0,200
+session,7,brown spot,687,266,4,0,266
+session,7,dead heart,1193,236,4,0,236
+session,7,downy mildew,495,123,3,0,123
+session,7,hispa,1078,511,6,0,511
+session,7,normal,1510,239,5,0,239
+session,7,tungro,919,161,3,0,161
+session_tuned_by_session,7,bacterial leaf blight,252,219,4,0,219
+session_tuned_by_session,7,bacterial leaf streak,338,42,2,0,42
+session_tuned_by_session,7,bacterial panicle blight,287,49,3,0,49
+session_tuned_by_session,7,blast,1528,200,5,0,200
+session_tuned_by_session,7,brown spot,687,266,4,0,266
+session_tuned_by_session,7,dead heart,1193,236,4,0,236
+session_tuned_by_session,7,downy mildew,495,123,3,0,123
+session_tuned_by_session,7,hispa,1078,511,6,0,511
+session_tuned_by_session,7,normal,1510,239,5,0,239
+session_tuned_by_session,7,tungro,919,161,3,0,161
+image_plain,8,bacterial leaf blight,377,94,14,49,23
+image_plain,8,bacterial leaf streak,304,76,8,42,32
+image_plain,8,bacterial panicle blight,269,67,7,25,20
+image_plain,8,blast,1382,346,22,185,49
+image_plain,8,brown spot,762,191,14,115,27
+image_plain,8,dead heart,1143,286,16,111,67
+image_plain,8,downy mildew,494,124,12,88,17
+image_plain,8,hispa,1271,318,18,247,88
+image_plain,8,normal,1399,350,14,250,85
+image_plain,8,tungro,864,216,15,134,22
+image,8,bacterial leaf blight,379,92,13,34,14
+image,8,bacterial leaf streak,191,189,8,112,96
+image,8,bacterial panicle blight,236,100,8,31,38
+image,8,blast,1490,238,18,128,40
+image,8,brown spot,821,132,13,93,24
+image,8,dead heart,1093,336,17,156,78
+image,8,downy mildew,516,102,11,73,19
+image,8,hispa,1201,388,20,299,93
+image,8,normal,1350,399,15,249,77
+image,8,tungro,972,108,13,66,13
+burst,8,bacterial leaf blight,379,92,12,0,6
+burst,8,bacterial leaf streak,191,189,8,0,83
+burst,8,bacterial panicle blight,236,100,8,0,12
+burst,8,blast,1490,238,17,0,28
+burst,8,brown spot,821,132,12,0,11
+burst,8,dead heart,1093,336,16,0,115
+burst,8,downy mildew,516,102,12,0,17
+burst,8,hispa,1201,388,17,0,73
+burst,8,normal,1350,399,13,0,29
+burst,8,tungro,972,108,9,0,7
+session,8,bacterial leaf blight,379,92,5,0,92
+session,8,bacterial leaf streak,191,189,2,0,189
+session,8,bacterial panicle blight,236,100,4,0,100
+session,8,blast,1490,238,8,0,238
+session,8,brown spot,821,132,5,0,132
+session,8,dead heart,1093,336,5,0,336
+session,8,downy mildew,516,102,4,0,102
+session,8,hispa,1201,388,6,0,388
+session,8,normal,1350,399,4,0,399
+session,8,tungro,972,108,4,0,108
+session_tuned_by_session,8,bacterial leaf blight,379,92,5,0,92
+session_tuned_by_session,8,bacterial leaf streak,191,189,2,0,189
+session_tuned_by_session,8,bacterial panicle blight,236,100,4,0,100
+session_tuned_by_session,8,blast,1490,238,8,0,238
+session_tuned_by_session,8,brown spot,821,132,5,0,132
+session_tuned_by_session,8,dead heart,1093,336,5,0,336
+session_tuned_by_session,8,downy mildew,516,102,4,0,102
+session_tuned_by_session,8,hispa,1201,388,6,0,388
+session_tuned_by_session,8,normal,1350,399,4,0,399
+session_tuned_by_session,8,tungro,972,108,4,0,108
+image_plain,9,bacterial leaf blight,377,94,13,45,42
+image_plain,9,bacterial leaf streak,304,76,8,52,35
+image_plain,9,bacterial panicle blight,269,67,8,20,4
+image_plain,9,blast,1382,346,21,203,60
+image_plain,9,brown spot,762,191,13,112,56
+image_plain,9,dead heart,1143,286,17,127,90
+image_plain,9,downy mildew,494,124,13,94,10
+image_plain,9,hispa,1271,318,20,245,46
+image_plain,9,normal,1399,350,17,226,25
+image_plain,9,tungro,864,216,14,128,52
+image,9,bacterial leaf blight,271,200,14,72,82
+image,9,bacterial leaf streak,211,169,8,101,76
+image,9,bacterial panicle blight,301,35,8,17,3
+image,9,blast,1471,257,20,152,35
+image,9,brown spot,691,262,14,171,65
+image,9,dead heart,1055,374,17,171,100
+image,9,downy mildew,572,46,9,34,1
+image,9,hispa,1289,300,20,217,50
+image,9,normal,1613,136,13,87,10
+image,9,tungro,784,296,14,186,84
+burst,9,bacterial leaf blight,271,200,14,0,82
+burst,9,bacterial leaf streak,211,169,8,0,65
+burst,9,bacterial panicle blight,301,35,6,0,6
+burst,9,blast,1471,257,15,0,16
+burst,9,brown spot,691,262,14,0,56
+burst,9,dead heart,1055,374,15,0,82
+burst,9,downy mildew,572,46,6,0,4
+burst,9,hispa,1289,300,16,0,79
+burst,9,normal,1613,136,14,0,16
+burst,9,tungro,784,296,13,0,88
+session,9,bacterial leaf blight,271,200,5,0,200
+session,9,bacterial leaf streak,211,169,1,0,169
+session,9,bacterial panicle blight,301,35,1,0,35
+session,9,blast,1471,257,5,0,257
+session,9,brown spot,691,262,3,0,262
+session,9,dead heart,1055,374,6,0,374
+session,9,downy mildew,572,46,2,0,46
+session,9,hispa,1289,300,6,0,300
+session,9,normal,1613,136,5,0,136
+session,9,tungro,784,296,5,0,296
+session_tuned_by_session,9,bacterial leaf blight,271,200,5,0,200
+session_tuned_by_session,9,bacterial leaf streak,211,169,1,0,169
+session_tuned_by_session,9,bacterial panicle blight,301,35,1,0,35
+session_tuned_by_session,9,blast,1471,257,5,0,257
+session_tuned_by_session,9,brown spot,691,262,3,0,262
+session_tuned_by_session,9,dead heart,1055,374,6,0,374
+session_tuned_by_session,9,downy mildew,572,46,2,0,46
+session_tuned_by_session,9,hispa,1289,300,6,0,300
+session_tuned_by_session,9,normal,1613,136,5,0,136
+session_tuned_by_session,9,tungro,784,296,5,0,296

@@ -1,0 +1,46 @@
+backbones: {clip_vitb16: ViT-B/16, clip_vitb32: ViT-B/32} # our name: the name clip.load expects
+
+# Templates come from CLIP/data/prompts.md. The class names there equal ours except for letter case, and
+# CLIP's tokenizer lowercases all text. "paper" is CLIP Table 11, which used the ensemble.
+datasets:
+  cifar10:
+    prompts:
+      ensemble: &cifar
+        - a photo of a {}.
+        - a blurry photo of a {}.
+        - a black and white photo of a {}.
+        - a low contrast photo of a {}.
+        - a high contrast photo of a {}.
+        - a bad photo of a {}.
+        - a good photo of a {}.
+        - a photo of a small {}.
+        - a photo of a big {}.
+        - a photo of the {}.
+        - a blurry photo of the {}.
+        - a black and white photo of the {}.
+        - a low contrast photo of the {}.
+        - a high contrast photo of the {}.
+        - a bad photo of the {}.
+        - a good photo of the {}.
+        - a photo of the small {}.
+        - a photo of the big {}.
+      single: ["a photo of a {}."]
+    paper: {clip_vitb16: 91.6, clip_vitb32: 91.3}
+
+  cifar100:
+    prompts:
+      ensemble: *cifar
+      single: ["a photo of a {}."]
+    paper: {clip_vitb16: 68.7, clip_vitb32: 65.1}
+
+  pets:
+    prompts:
+      ensemble: ["a photo of a {}, a type of pet."]
+      single: ["a photo of a {}."]
+    paper: {clip_vitb16: 88.9, clip_vitb32: 87.0}
+
+  # Our own prompts, fixed before the first run and not tuned. No paper reports this dataset.
+  paddy:
+    prompts:
+      own: ["a photo of a rice leaf with {}."]
+    class_prompts: {normal: a photo of a healthy rice leaf.}
