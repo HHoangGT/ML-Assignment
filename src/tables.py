@@ -28,9 +28,14 @@ def record(table: str, run: Run, values: dict[str, str | int | float], predictio
 
     path = RESULTS / f"{table}.csv"
     path.parent.mkdir(exist_ok=True)
+    columns = [*run, *values]
     is_new = not path.exists()
+    if not is_new:
+        with path.open(newline="") as file:
+            if next(csv.reader(file)) != columns:
+                raise ValueError(f"{path} has other columns than {columns}")
     with path.open("a", newline="") as file:
-        writer = csv.DictWriter(file, [*run, *values])
+        writer = csv.DictWriter(file, columns)
         if is_new:
             writer.writeheader()
         writer.writerow(run | values)

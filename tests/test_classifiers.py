@@ -2,8 +2,10 @@ import math
 
 import numpy as np
 import pytest
+import torch
 from scipy.special import softmax
 from sklearn.linear_model import LogisticRegression
+from threadpoolctl import threadpool_limits
 
 import classifiers
 from classifiers import (
@@ -42,12 +44,21 @@ def test_fit_reports_when_the_solver_hits_max_iter(monkeypatch: pytest.MonkeyPat
     assert fit_logreg(x, y, 1.0).hit_max_iter
 
 
+def test_fit_does_not_depend_on_the_number_of_threads() -> None:
+    x, y = blobs(2000, 1024, 20)  # BLAS uses one thread for vectors below 10,000 numbers
+    weights = []
+    for threads in (2, 8):
+        with threadpool_limits(threads):
+            weights.append(fit_logreg(x, y, 1000.0).model.coef_.cpu().numpy())
+    np.testing.assert_array_equal(*weights)
+
+
 def record_fits(monkeypatch: pytest.MonkeyPatch) -> list[dict]:
     """Replace the solver. Column 0 of x must hold the row number."""
     fits: list[dict] = []
 
     class Fake:
-        def __init__(self, x: np.ndarray, y: np.ndarray, C: float) -> None:
+        def __init__(self, x: np.ndarray, y: np.ndarray, C: float, dtype: torch.dtype) -> None:
             self.record = {"C": C, "fit": x[:, 0].astype(int)}
             fits.append(self.record)
 
@@ -90,6 +101,17 @@ def test_ties_prefer_the_stronger_regularisation(monkeypatch: pytest.MonkeyPatch
     x, y = np.arange(40.0)[:, None], np.arange(40) % 4
     assert search_clip(x, y, 0, "accuracy") == pytest.approx(1e-6)
     assert search_grid(x, y, 0, [1.0, 0.1, 10.0], "accuracy") == 0.1
+    assert select_C(x, y, 0, "accuracy") == pytest.approx(1e-6)
+
+
+def test_scores_that_differ_by_rounding_are_ties(monkeypatch: pytest.MonkeyPatch) -> None:
+    def almost_equal(x, y, fit, val, C, metric) -> float:
+        return 93.75375375375376 if C > 1 else 93.75375375375373
+
+    monkeypatch.setattr(classifiers, "_validation_score", almost_equal)
+    x, y = np.zeros((40, 1)), np.arange(40) % 4
+    assert search_clip(x, y, 0, "accuracy") == pytest.approx(1e-6)
+    assert search_grid(x, y, 0, [0.1, 10.0], "accuracy") == 0.1
     assert select_C(x, y, 0, "accuracy") == pytest.approx(1e-6)
 
 
