@@ -65,6 +65,9 @@ def main() -> None:
     parser.add_argument("--backbones", nargs="+", choices=config["backbones"], default=config["backbones"])
     args = parser.parse_args()
 
+    # On by default for convolutions, where it moves the CLIP ViT-B/32 features by up to 3%.
+    torch.backends.cudnn.allow_tf32 = False
+
     for name in args.backbones:
         missing = [dataset for dataset in config["datasets"] if not embeddings_path(dataset, name).exists()]
         if missing:
