@@ -1,0 +1,38 @@
+[project]
+name = "few-label-ssl"
+version = "0.1.0"
+description = "Self-supervised and transfer learning with few labels (CLIP, DINOv2, SimCLR)"
+requires-python = "==3.11.*"
+dependencies = [
+    "torch",
+    "torchvision",
+    "timm",
+    "clip",
+    "dinov2",
+    "scikit-learn",
+    "pandas",
+    "matplotlib",
+    "pyyaml",
+    "tqdm",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.uv.sources]
+clip = { git = "https://github.com/openai/CLIP.git", rev = "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6" }
+dinov2 = { git = "https://github.com/facebookresearch/dinov2.git", rev = "7764ea0f912e53c92e82eb78a2a1631e92725fc8" }
+
+# dinov2 pins torch 2.0.0, xformers 0.0.18 and cuml-cu11 (2023). Only its model
+# code is used here, so declare what that code imports and leave torch unpinned.
+[[tool.uv.dependency-metadata]]
+name = "dinov2"
+version = "0.0.1"
+requires-dist = ["torch", "torchvision", "omegaconf", "fvcore", "iopath", "torchmetrics"]
