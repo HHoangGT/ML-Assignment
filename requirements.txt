@@ -102,6 +102,8 @@ pillow==13.0.0
     # via
     #   matplotlib
     #   torchvision
+pyarrow==26.0.1
+    # via few-label-ssl
 pyparsing==3.3.4
     # via matplotlib
 python-dateutil==4.0.0
