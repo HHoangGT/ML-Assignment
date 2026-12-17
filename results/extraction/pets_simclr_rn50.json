@@ -1,0 +1,13 @@
+{
+  "backbone": "simclr_rn50",
+  "dataset": "pets",
+  "parameters": 23508032,
+  "feature_dims": {
+    "pool": 2048
+  },
+  "images": 7349,
+  "seconds": 13.4,
+  "images_per_second": 548.1,
+  "peak_gpu_memory_mib": 2786,
+  "gpu": "NVIDIA RTX A6000"
+}

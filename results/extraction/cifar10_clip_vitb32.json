@@ -1,0 +1,14 @@
+{
+  "backbone": "clip_vitb32",
+  "dataset": "cifar10",
+  "parameters": 87849216,
+  "feature_dims": {
+    "pre_proj": 768,
+    "post_proj": 512
+  },
+  "images": 60000,
+  "seconds": 48.5,
+  "images_per_second": 1236.0,
+  "peak_gpu_memory_mib": 1084,
+  "gpu": "NVIDIA RTX A6000"
+}
