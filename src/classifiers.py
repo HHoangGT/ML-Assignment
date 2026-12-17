@@ -1,11 +1,12 @@
 """Logistic regression, regularisation search and kNN on frozen embeddings.
 
 Every search breaks ties in favour of the stronger regularisation (smaller C) or the smaller k.
+Scores are rounded first, because equal scores can differ in the last digit of a float.
 """
 
 import os
 
-# scipy reads this once, at import time; sklearn refuses GPU arrays without it.
+# scikit-learn checks this on every call and refuses GPU arrays without it.
 os.environ["SCIPY_ARRAY_API"] = "1"
 
 from collections.abc import Callable, Iterable, Sequence
@@ -17,14 +18,17 @@ import torch
 import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
+from threadpoolctl import threadpool_limits
 
 from metrics import Metric, score
 from splits import holdout
 
 MAX_ITER = 1000  # CLIP Appendix A.3; dinov2/eval/log_regression.py
 # scikit-learn 0.23 (2020) minimised the summed loss and stopped at a gradient of 1e-4. Version 1.9
-# minimises the mean loss, where that tolerance stops long before convergence on large training sets.
+# minimises the mean loss, so the same gradient is 1e-4 / n. Version 0.23 also stopped on a small change
+# of the loss, which 1.9 does not, so many fits here run until MAX_ITER.
 GRADIENT_TOLERANCE = 1e-4
+SCORE_DIGITS = 9
 HOLDOUT_FRACTION = 0.1
 MAX_FOLDS = 5
 MAX_ROWS_FOR_FOLDS = 10_000
@@ -54,7 +58,8 @@ class LogReg:
 
 
 def fit_logreg(x: np.ndarray, y: np.ndarray, C: float, dtype: torch.dtype = torch.float64) -> LogReg:
-    with sklearn.config_context(array_api_dispatch=True):
+    # L-BFGS itself runs on the CPU, and its sums depend on the number of threads.
+    with sklearn.config_context(array_api_dispatch=True), threadpool_limits(1):
         model = LogisticRegression(C=C, max_iter=MAX_ITER, tol=GRADIENT_TOLERANCE / len(x))
         model.fit(_to_gpu(x, dtype), torch.tensor(y, device="cuda"))
     return LogReg(model, hit_max_iter=int(model.n_iter_.max()) >= MAX_ITER)
@@ -70,7 +75,7 @@ def _validation_score(
 
 def _best_C(evaluate: Callable[[float], float], grid: Iterable[float]) -> float:
     # max keeps the first of equal values, hence the ascending order.
-    return float(max(sorted(grid), key=evaluate))
+    return float(max(sorted(grid), key=lambda C: round(evaluate(C), SCORE_DIGITS)))
 
 
 def _binary_search(evaluate: Callable[[float], float]) -> float:
@@ -81,7 +86,7 @@ def _binary_search(evaluate: Callable[[float], float]) -> float:
     while True:
         for i in candidates:
             if i not in scores and 0 <= i < len(CLIP_LAMBDAS):
-                scores[i] = evaluate(CLIP_LAMBDAS[i])
+                scores[i] = round(evaluate(CLIP_LAMBDAS[i]), SCORE_DIGITS)
         peak = max(scores, key=lambda i: (scores[i], i))
         if step == 1:
             return float(CLIP_LAMBDAS[peak])
@@ -138,7 +143,7 @@ def select_k(x: np.ndarray, y: np.ndarray, seed: int, metric: Metric) -> int:
     for fit, val in splits:
         for k, predictions in knn_predict(x[fit], y[fit], x[val], FEW_LABEL_KS, y.max() + 1).items():
             scores[k].append(score(metric, y[val], predictions))
-    return max(FEW_LABEL_KS, key=lambda k: np.mean(scores[k]))
+    return max(FEW_LABEL_KS, key=lambda k: round(np.mean(scores[k]), SCORE_DIGITS))
 
 
 def knn_predict(
