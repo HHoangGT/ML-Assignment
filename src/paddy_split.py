@@ -2,7 +2,8 @@
 
 The photos were taken in bursts, so many show the same plant from the same angle. A random split
 puts such photos on both sides: 61% of the test images then have a near copy in the train part. Here
-all photos of a burst go to one side.
+all photos of a burst go to one side. The rule also links some different plants that look alike, up to
+269 photos in one group. That makes the test stricter and does not change the order of the models.
 """
 
 from hashlib import md5
