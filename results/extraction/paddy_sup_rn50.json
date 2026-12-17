@@ -6,8 +6,8 @@
     "pool": 2048
   },
   "images": 10333,
-  "seconds": 16.7,
-  "images_per_second": 617.3,
+  "seconds": 26.5,
+  "images_per_second": 389.7,
   "peak_gpu_memory_mib": 2786,
   "gpu": "NVIDIA RTX A6000"
 }

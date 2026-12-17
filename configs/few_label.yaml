@@ -1,0 +1,9 @@
+datasets: [cifar10, cifar100, pets, paddy]
+backbones: # name: feature, the one its paper probes
+  dinov2_vitb14: cls
+  clip_vitb16: pre_proj
+  simclr_rn50: pool
+  sup_rn50: pool
+methods: [linear_probe, knn]
+fractions: [0.01, 0.1, 1.0]
+seeds: [0, 1, 2]
