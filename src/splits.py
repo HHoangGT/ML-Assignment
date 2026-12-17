@@ -28,11 +28,7 @@ if __name__ == "__main__":
 
     rows = []
     for name in DATASETS:
-        try:
-            labels = load_dataset(name).train.labels
-        except FileNotFoundError as error:
-            print(f"skip {name}: {error}")
-            continue
+        labels = load_dataset(name).train.labels
         for fraction in (0.01, 0.1, 1.0):
             for seed in range(3):
                 counts = np.bincount(labels[label_subset(labels, fraction, seed)])
