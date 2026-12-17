@@ -2,7 +2,6 @@
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from hashlib import md5
 from pathlib import Path
 
 import numpy as np
@@ -12,8 +11,9 @@ from PIL import Image
 from torchvision.datasets import CIFAR10, CIFAR100, OxfordIIITPet
 
 from metrics import Metric
-from paths import RAW_DATA
-from splits import holdout
+from paths import CONFIGS, RAW_DATA
+
+PADDY_SPLIT = CONFIGS / "paddy_split.csv"  # written once by paddy_split.py
 
 
 @dataclass(frozen=True)
@@ -53,22 +53,21 @@ def _pets() -> Dataset:
     )
 
 
-def paddy_metadata() -> pd.DataFrame:
-    """train.csv in file order (image_id, label, variety, age), plus the path and part of each image.
-
-    The rows with split == "train" are aligned with Dataset.train, and the same holds for "test".
-    """
+def read_paddy_table() -> pd.DataFrame:
+    """train.csv (image_id, label, variety, age) with the path of each image."""
     table = pd.read_csv(RAW_DATA / "paddy" / "train.csv")
     folder = RAW_DATA / "paddy" / "train_images"
     table["path"] = [folder / label / image_id for label, image_id in zip(table["label"], table["image_id"])]
-    # 74 files are exact copies of another one. Split at random, 24 test images would also be in train.
-    digests = table["path"].map(lambda path: md5(path.read_bytes()).hexdigest())
-    table = table[~digests.duplicated()].reset_index(drop=True)
-    # Kaggle publishes no labels for its test images, so 20% of the labelled ones become the test set.
-    _, test = holdout(table["label"].to_numpy(), 0.2, seed=0)
-    table["split"] = "train"
-    table.loc[test, "split"] = "test"
     return table
+
+
+def paddy_metadata() -> pd.DataFrame:
+    """read_paddy_table() without exact copies, plus the burst group and the part of each image.
+
+    The rows with split == "train" are aligned with Dataset.train, and the same holds for "test".
+    """
+    # Kaggle publishes no labels for its test images, so paddy_split.py holds out a part of the labelled ones.
+    return read_paddy_table().merge(pd.read_csv(PADDY_SPLIT), on="image_id", validate="one_to_one")
 
 
 def _paddy() -> Dataset:
