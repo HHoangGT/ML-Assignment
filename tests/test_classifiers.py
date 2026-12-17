@@ -2,6 +2,7 @@ import math
 
 import numpy as np
 import pytest
+import torch
 from scipy.special import softmax
 from sklearn.linear_model import LogisticRegression
 
@@ -47,7 +48,7 @@ def record_fits(monkeypatch: pytest.MonkeyPatch) -> list[dict]:
     fits: list[dict] = []
 
     class Fake:
-        def __init__(self, x: np.ndarray, y: np.ndarray, C: float) -> None:
+        def __init__(self, x: np.ndarray, y: np.ndarray, C: float, dtype: torch.dtype) -> None:
             self.record = {"C": C, "fit": x[:, 0].astype(int)}
             fits.append(self.record)
 

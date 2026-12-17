@@ -1,0 +1,38 @@
+# Published linear-probe numbers in percent: accuracy on CIFAR, mean per class on Pets.
+seeds: [0, 1, 2]
+probes:
+  - source: clip_table_10
+    protocol: clip
+    backbone: clip_vitb16
+    feature: pre_proj
+    paper: {cifar100: 83.1, cifar10: 96.2, pets: 93.1}
+  - source: clip_table_10
+    protocol: clip
+    backbone: clip_vitb32
+    feature: pre_proj
+    paper: {cifar100: 80.5, cifar10: 95.1, pets: 90.0}
+  - source: clip_table_10
+    protocol: clip
+    backbone: sup_rn50
+    feature: pool
+    paper: {cifar100: 74.5, cifar10: 91.8, pets: 92.4}
+  - source: dinov2_table_8
+    protocol: simclr
+    backbone: dinov2_vitb14
+    feature: cls
+    paper: {cifar100: 91.3, cifar10: 98.7, pets: 96.2}
+  - source: dinov2_table_8
+    protocol: simclr
+    backbone: dinov2_vits14
+    feature: cls
+    paper: {cifar100: 87.5, cifar10: 97.7, pets: 95.1}
+  - source: simclr_table_b5
+    protocol: simclr
+    backbone: simclr_rn50
+    feature: pool
+    paper: {cifar100: 71.6, cifar10: 90.6, pets: 83.6}
+  - source: simclr_table_b5
+    protocol: simclr
+    backbone: sup_rn50
+    feature: pool
+    paper: {cifar100: 78.3, cifar10: 93.6, pets: 91.5}
