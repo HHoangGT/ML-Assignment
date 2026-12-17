@@ -270,6 +270,7 @@ def execute(run: Run, dataset: Dataset, steps: int, batch_size: int, workers: in
         path.parent.mkdir(parents=True, exist_ok=True)
         np.save(path, predictions.astype(np.int16))
         if run.seed == 0:
+            CHECKPOINTS.mkdir(parents=True, exist_ok=True)
             weights = {name: x.half() if x.is_floating_point() else x for name, x in model.state_dict().items()}
             torch.save(weights, CHECKPOINTS / f"{run.name}.pt")
     # A run whose result exists is skipped, so the result comes last and in one piece.

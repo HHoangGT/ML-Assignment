@@ -63,7 +63,7 @@ def toy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Dataset:
     monkeypatch.setattr(finetune, "CONFIGS", tmp_path)
     monkeypatch.setattr(finetune, "RESULT_FOLDER", tmp_path / "results")
     monkeypatch.setattr(finetune, "PREDICTIONS", tmp_path)
-    monkeypatch.setattr(finetune, "CHECKPOINTS", tmp_path)
+    monkeypatch.setattr(finetune, "CHECKPOINTS", tmp_path / "model" / "checkpoints")
     return dataset
 
 
@@ -106,7 +106,7 @@ def test_the_script_tunes_without_test_images_and_resumes(
         assert final["learning_rate"] == best_learning_rate(tuned)
         predictions = np.load(tmp_path / "finetune" / f"final_tiny_toy_0.2_{seed}.npy")
         assert final["value"] == pytest.approx(100 * np.mean(predictions == toy.test.labels))
-    assert [path.name for path in tmp_path.glob("*.pt")] == ["final_tiny_toy_0.2_0.pt"]
+    assert [path.name for path in finetune.CHECKPOINTS.iterdir()] == ["final_tiny_toy_0.2_0.pt"]
 
     lost = tmp_path / "results" / "final_tiny_toy_0.2_1.json"
     before = json.loads(lost.read_text())
