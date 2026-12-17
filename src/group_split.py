@@ -98,8 +98,8 @@ def mean_interval(differences: np.ndarray, test_to_train: float) -> tuple[float,
     The correction is the one of Nadeau and Bengio (2003) for repeated random splits.
     """
     n = len(differences)
-    quantile = student_t.ppf(0.975, n - 1) * differences.std(ddof=1)
-    return differences.mean(), quantile * np.sqrt(1 / n), quantile * np.sqrt(1 / n + test_to_train)
+    half_width = student_t.ppf(0.975, n - 1) * differences.std(ddof=1)
+    return differences.mean(), half_width * np.sqrt(1 / n), half_width * np.sqrt(1 / n + test_to_train)
 
 
 def summarise() -> pd.DataFrame:
