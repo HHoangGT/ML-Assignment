@@ -41,7 +41,6 @@ def classify(features: Tensor, weights: Tensor) -> np.ndarray:
 @torch.inference_mode()
 def main() -> None:
     config = yaml.safe_load((CONFIGS / "zeroshot.yaml").read_text())
-    torch.backends.cudnn.allow_tf32 = False  # as in extract.py
 
     datasets = {name: load_dataset(name) for name in config["datasets"]}
     for backbone, clip_name in config["backbones"].items():
