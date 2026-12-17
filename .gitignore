@@ -4,3 +4,6 @@ topic/
 CLIP/
 dinov2/
 model/
+.venv/
+__pycache__/
+.pytest_cache/

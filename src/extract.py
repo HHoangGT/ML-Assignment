@@ -65,7 +65,8 @@ def main() -> None:
     parser.add_argument("--backbones", nargs="+", choices=config["backbones"], default=config["backbones"])
     args = parser.parse_args()
 
-    # On by default for convolutions, where it moves the CLIP ViT-B/32 features by up to 3%.
+    # On by default for convolutions, where it moves the CLIP ViT-B/32 features of CIFAR-10 by 0.1%
+    # for the median image and by up to 24% for single images.
     torch.backends.cudnn.allow_tf32 = False
 
     for name in args.backbones:
