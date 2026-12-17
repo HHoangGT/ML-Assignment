@@ -1,0 +1,13 @@
+{
+  "backbone": "sup_rn50",
+  "dataset": "paddy",
+  "parameters": 23508032,
+  "feature_dims": {
+    "pool": 2048
+  },
+  "images": 10333,
+  "seconds": 16.7,
+  "images_per_second": 617.3,
+  "peak_gpu_memory_mib": 2786,
+  "gpu": "NVIDIA RTX A6000"
+}

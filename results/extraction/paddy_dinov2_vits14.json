@@ -1,0 +1,14 @@
+{
+  "backbone": "dinov2_vits14",
+  "dataset": "paddy",
+  "parameters": 22056576,
+  "feature_dims": {
+    "cls": 384,
+    "patch_mean": 384
+  },
+  "images": 10333,
+  "seconds": 18.8,
+  "images_per_second": 550.2,
+  "peak_gpu_memory_mib": 1292,
+  "gpu": "NVIDIA RTX A6000"
+}

@@ -1,0 +1,14 @@
+{
+  "backbone": "dinov2_vitb14",
+  "dataset": "pets",
+  "parameters": 86580480,
+  "feature_dims": {
+    "cls": 768,
+    "patch_mean": 768
+  },
+  "images": 7349,
+  "seconds": 29.8,
+  "images_per_second": 246.8,
+  "peak_gpu_memory_mib": 2601,
+  "gpu": "NVIDIA RTX A6000"
+}
