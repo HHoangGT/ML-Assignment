@@ -2,10 +2,11 @@ import math
 
 import numpy as np
 import pytest
+from scipy.special import softmax
 from sklearn.linear_model import LogisticRegression
 
 import classifiers
-from classifiers import CLIP_LAMBDAS, cross_validate, fit_logreg, search_clip, search_grid
+from classifiers import CLIP_LAMBDAS, cross_validate, fit_logreg, knn_predict, search_clip, search_grid
 
 
 def blobs(n: int, dim: int, n_classes: int, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
@@ -90,3 +91,17 @@ def test_folds_follow_the_smallest_class(
     y = np.repeat([0, 1], [10, smallest_class])
     cross_validate(np.arange(float(len(y)))[:, None], y, 0, [1.0], "accuracy")
     assert len(fits) == folds
+
+
+def test_knn_equals_direct_implementation() -> None:
+    x, y = blobs(1800, 8, 6)
+    train_x, train_y, test_x = x[:300], y[:300], x[300:]
+    ks = [1, 5, 20, 1000]
+    predictions = knn_predict(train_x, train_y, test_x, ks, 6)
+    unit = lambda a: a / np.linalg.norm(a, axis=1, keepdims=True)
+    similarity = unit(test_x.astype(np.float64)) @ unit(train_x.astype(np.float64)).T
+    order = np.argsort(-similarity, axis=1)
+    for k in ks:
+        for i, row in enumerate(order[:, :k]):
+            votes = np.bincount(train_y[row], softmax(similarity[i, row] / 0.07), minlength=6)
+            assert predictions[k][i] == votes.argmax()

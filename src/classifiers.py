@@ -1,4 +1,4 @@
-"""Logistic regression and regularisation search on frozen embeddings.
+"""Logistic regression, regularisation search and kNN on frozen embeddings.
 
 Every search breaks ties in favour of the stronger regularisation (smaller C).
 """
@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import numpy as np
 import sklearn
 import torch
+import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 
@@ -23,6 +24,8 @@ from splits import holdout
 MAX_ITER = 1000  # CLIP Appendix A.3; dinov2/eval/log_regression.py
 HOLDOUT_FRACTION = 0.1
 MAX_FOLDS = 5
+KNN_TEMPERATURE = 0.07  # dinov2/eval/knn.py
+KNN_BATCH = 1024
 
 SIMCLR_GRID = np.logspace(-6, 5, 45)  # SimCLR Appendix B.8.1; dinov2/eval/log_regression.py
 
@@ -106,3 +109,21 @@ def cross_validate(
         lambda C: np.mean([_validation_score(x, y, fit, val, C, metric) for fit, val in folds]),
         grid,
     )
+
+
+def knn_predict(
+    train_x: np.ndarray, train_y: np.ndarray, test_x: np.ndarray, ks: Sequence[int], n_classes: int
+) -> dict[int, np.ndarray]:
+    """Weighted kNN of dinov2/eval/knn.py. A k above the number of training rows uses them all."""
+    train = F.normalize(torch.tensor(train_x, device="cuda"), dim=1)
+    labels = torch.tensor(train_y, device="cuda")
+    max_k = min(max(ks), len(train))
+    predictions: dict[int, list[torch.Tensor]] = {k: [] for k in ks}
+    for batch in torch.tensor(test_x).split(KNN_BATCH):
+        similarity, neighbours = (F.normalize(batch.cuda(), dim=1) @ train.T).topk(max_k)
+        weights = (similarity / KNN_TEMPERATURE).softmax(dim=1)
+        for k in ks:
+            votes = torch.zeros(len(batch), n_classes, device="cuda")
+            votes.scatter_add_(1, labels[neighbours[:, :k]], weights[:, :k])
+            predictions[k].append(votes.argmax(dim=1))
+    return {k: torch.cat(p).cpu().numpy() for k, p in predictions.items()}
