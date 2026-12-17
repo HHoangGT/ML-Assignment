@@ -5,7 +5,7 @@ Every search breaks ties in favour of the stronger regularisation (smaller C) or
 
 import os
 
-# scipy reads this once, at import time; sklearn refuses GPU arrays without it.
+# scikit-learn checks this on every call and refuses GPU arrays without it.
 os.environ["SCIPY_ARRAY_API"] = "1"
 
 from collections.abc import Callable, Iterable, Sequence
