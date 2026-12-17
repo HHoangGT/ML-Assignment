@@ -42,12 +42,12 @@ def _load_weights(filename: str) -> dict:
 def _clip(name: str, clip_name: str) -> Backbone:
     model, preprocess = clip.load(clip_name, device="cpu", download_root=str(PRETRAINED))
     visual = model.visual.eval().requires_grad_(False)
-    pre_proj: list[Tensor] = []
-    visual.ln_post.register_forward_hook(lambda module, inputs, output: pre_proj.append(output))
+    captured: dict[str, Tensor] = {}
+    visual.ln_post.register_forward_hook(lambda module, inputs, output: captured.update(pre_proj=output))
 
     def embed(images: Tensor) -> dict[str, Tensor]:
         post_proj = visual(images)
-        return {"pre_proj": pre_proj.pop(), "post_proj": post_proj}
+        return {"pre_proj": captured["pre_proj"], "post_proj": post_proj}
 
     # CLIP Appendix A.3 probes the features before the projection.
     return Backbone(name, visual, preprocess, embed, probe_feature="pre_proj")
