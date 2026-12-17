@@ -55,6 +55,7 @@ def main() -> None:
                     method, x[rows], y[rows], test_x, seed, dataset.metric
                 )
                 values = {
+                    "feature": feature,
                     "images": len(rows),
                     "hyperparameter": hyperparameter,
                     "hit_max_iter": hit_max_iter,

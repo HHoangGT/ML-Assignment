@@ -41,6 +41,7 @@ def test_a_run_uses_only_the_labelled_subset(tmp_path: Path, monkeypatch: pytest
     table = pd.read_csv(tmp_path / "few_label.csv")
     assert table["method"].tolist() == ["linear_probe", "knn"]
     assert table["images"].tolist() == [40, 40]
+    assert table["feature"].tolist() == ["feature", "feature"]
     assert (table["value"] > 80).all()
     for method, value in zip(table["method"], table["value"]):
         predictions = np.load(tmp_path / "predictions" / "few_label" / f"model_toy_{method}_0.1_0.npy")
