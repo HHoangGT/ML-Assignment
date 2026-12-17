@@ -1,0 +1,12 @@
+datasets: [pets, paddy, cifar10, cifar100] # cheap runs first
+# Each variant changes one thing against the default feature of few_label.yaml. L2 also changes the scale, so the
+# grid of C covers other effective values. For CLIP and DINOv2, whose rows are almost equally long, that is all it does.
+variants:
+  - {name: post_proj, backbone: clip_vitb16, features: [post_proj], l2: false}
+  - {name: l2, backbone: clip_vitb16, features: [pre_proj], l2: true}
+  - {name: l2, backbone: dinov2_vitb14, features: [cls], l2: true}
+  - {name: cls_patch_mean, backbone: dinov2_vitb14, features: [cls, patch_mean], l2: false}
+  - {name: l2, backbone: sup_rn50, features: [pool], l2: true}
+  - {name: l2, backbone: simclr_rn50, features: [pool], l2: true}
+fractions: [0.01, 0.1, 1.0]
+seeds: [0, 1, 2]
