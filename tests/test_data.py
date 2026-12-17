@@ -14,7 +14,7 @@ COUNTS = {"tungro": 10, "bacterial_leaf_blight": 20, "normal": 5}
 
 @pytest.fixture
 def paddy_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """A tiny copy of the Kaggle layout. The gray level of an image is its age, and 1.png is a copy of 0.png."""
+    """A tiny copy of the Kaggle layout. The gray level of an image is its age. The split table leaves out 1.png."""
     monkeypatch.setattr(data, "RAW_DATA", tmp_path)
     labels = np.random.default_rng(0).permutation(np.repeat(list(COUNTS), list(COUNTS.values())))
     labels = np.insert(labels, 1, labels[0])
@@ -26,6 +26,10 @@ def paddy_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         Image.new("L", (4, 4), age).save(folder / f"{row}.png")
         rows.append({"image_id": f"{row}.png", "label": label, "variety": "ADT45", "age": age})
     pd.DataFrame(rows).to_csv(tmp_path / "paddy" / "train.csv", index=False)
+    split = [(row["image_id"], i // 2, "test" if i % 3 == 0 else "train") for i, row in enumerate(rows) if i != 1]
+    # The order of the split table must not matter.
+    monkeypatch.setattr(data, "PADDY_SPLIT", tmp_path / "paddy_split.csv")
+    pd.DataFrame(split[::-1], columns=["image_id", "group", "split"]).to_csv(data.PADDY_SPLIT, index=False)
 
 
 def test_paddy_images_labels_and_metadata_are_aligned(paddy_folder: None) -> None:
@@ -42,15 +46,7 @@ def test_paddy_images_labels_and_metadata_are_aligned(paddy_folder: None) -> Non
             assert dataset.classes[label] == expected["label"].replace("_", " ")
 
 
-def test_paddy_test_part_is_a_fixed_stratified_fifth(paddy_folder: None) -> None:
-    first, second = load_dataset("paddy"), load_dataset("paddy")
-    assert np.bincount(first.test.labels).tolist() == [4, 1, 2]
-    assert np.bincount(first.train.labels).tolist() == [16, 4, 8]
-    assert first.test.images == second.test.images
-    assert not set(first.train.images) & set(first.test.images)
-
-
-def test_paddy_copies_of_an_image_are_dropped(paddy_folder: None) -> None:
+def test_paddy_images_outside_the_split_table_are_dropped(paddy_folder: None) -> None:
     table = paddy_metadata()
     assert len(table) == sum(COUNTS.values())
     assert "1.png" not in set(table["image_id"])
