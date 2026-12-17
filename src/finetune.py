@@ -113,7 +113,7 @@ def probe_head(x: np.ndarray, y: np.ndarray, C: float) -> nn.Linear:
 
 
 def head_C(run: Run, x: np.ndarray, y: np.ndarray, metric: Metric) -> float:
-    """select_C takes minutes to half an hour, and the tuning runs of one combination share their rows."""
+    """select_C can take minutes, and the tuning runs of one combination share their rows."""
     sibling = next(RESULT_FOLDER.glob(f"{run.stem}*.json"), None)
     return json.loads(sibling.read_text())["head_C"] if sibling else select_C(x, y, run.seed, metric)
 
@@ -305,7 +305,8 @@ def main() -> None:
 
         def value(run: Run) -> float:
             if not run.result.exists():
-                execute(run, dataset, config["steps"][run.fraction], config["batch_size"], config["workers"])
+                steps = config["backbones"][run.backbone].get("steps", config["steps"])[run.fraction]
+                execute(run, dataset, steps, config["batch_size"], config["workers"])
             return json.loads(run.result.read_text())["value"]
 
         for backbone in args.backbones:
