@@ -1,0 +1,5 @@
+dataset,classes,metric,train_images,test_images,test_units
+cifar10,10,accuracy,50000,10000,10000
+cifar100,100,accuracy,50000,10000,10000
+pets,37,mean_per_class,3680,3669,3669
+paddy,10,accuracy,8266,2067,1010

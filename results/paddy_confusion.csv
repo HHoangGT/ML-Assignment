@@ -1,0 +1,101 @@
+true,predicted,images
+bacterial leaf blight,bacterial leaf blight,75.67
+bacterial leaf blight,bacterial leaf streak,1.0
+bacterial leaf blight,bacterial panicle blight,0.0
+bacterial leaf blight,blast,0.33
+bacterial leaf blight,brown spot,2.67
+bacterial leaf blight,dead heart,1.0
+bacterial leaf blight,downy mildew,4.0
+bacterial leaf blight,hispa,2.0
+bacterial leaf blight,normal,0.67
+bacterial leaf blight,tungro,6.67
+bacterial leaf streak,bacterial leaf blight,1.33
+bacterial leaf streak,bacterial leaf streak,64.33
+bacterial leaf streak,bacterial panicle blight,0.0
+bacterial leaf streak,blast,1.33
+bacterial leaf streak,brown spot,0.0
+bacterial leaf streak,dead heart,0.0
+bacterial leaf streak,downy mildew,6.33
+bacterial leaf streak,hispa,1.0
+bacterial leaf streak,normal,1.67
+bacterial leaf streak,tungro,0.0
+bacterial panicle blight,bacterial leaf blight,0.0
+bacterial panicle blight,bacterial leaf streak,0.0
+bacterial panicle blight,bacterial panicle blight,61.33
+bacterial panicle blight,blast,2.0
+bacterial panicle blight,brown spot,0.0
+bacterial panicle blight,dead heart,1.0
+bacterial panicle blight,downy mildew,0.0
+bacterial panicle blight,hispa,1.0
+bacterial panicle blight,normal,2.67
+bacterial panicle blight,tungro,0.0
+blast,bacterial leaf blight,4.0
+blast,bacterial leaf streak,3.33
+blast,bacterial panicle blight,0.0
+blast,blast,294.33
+blast,brown spot,8.67
+blast,dead heart,0.0
+blast,downy mildew,6.0
+blast,hispa,10.33
+blast,normal,5.0
+blast,tungro,14.33
+brown spot,bacterial leaf blight,4.0
+brown spot,bacterial leaf streak,5.33
+brown spot,bacterial panicle blight,0.0
+brown spot,blast,9.67
+brown spot,brown spot,139.33
+brown spot,dead heart,1.0
+brown spot,downy mildew,4.0
+brown spot,hispa,15.33
+brown spot,normal,7.67
+brown spot,tungro,4.67
+dead heart,bacterial leaf blight,0.0
+dead heart,bacterial leaf streak,0.0
+dead heart,bacterial panicle blight,2.0
+dead heart,blast,0.0
+dead heart,brown spot,0.0
+dead heart,dead heart,280.0
+dead heart,downy mildew,0.0
+dead heart,hispa,4.0
+dead heart,normal,0.0
+dead heart,tungro,0.0
+downy mildew,bacterial leaf blight,1.0
+downy mildew,bacterial leaf streak,0.0
+downy mildew,bacterial panicle blight,0.0
+downy mildew,blast,7.33
+downy mildew,brown spot,2.67
+downy mildew,dead heart,1.0
+downy mildew,downy mildew,61.33
+downy mildew,hispa,30.67
+downy mildew,normal,8.0
+downy mildew,tungro,12.0
+hispa,bacterial leaf blight,1.0
+hispa,bacterial leaf streak,0.0
+hispa,bacterial panicle blight,0.0
+hispa,blast,21.67
+hispa,brown spot,2.67
+hispa,dead heart,1.33
+hispa,downy mildew,3.33
+hispa,hispa,240.0
+hispa,normal,38.67
+hispa,tungro,8.33
+normal,bacterial leaf blight,0.0
+normal,bacterial leaf streak,0.0
+normal,bacterial panicle blight,1.0
+normal,blast,5.67
+normal,brown spot,1.0
+normal,dead heart,0.0
+normal,downy mildew,0.0
+normal,hispa,18.0
+normal,normal,319.67
+normal,tungro,3.67
+tungro,bacterial leaf blight,10.67
+tungro,bacterial leaf streak,0.0
+tungro,bacterial panicle blight,0.0
+tungro,blast,13.0
+tungro,brown spot,4.67
+tungro,dead heart,0.0
+tungro,downy mildew,21.67
+tungro,hispa,10.0
+tungro,normal,3.33
+tungro,tungro,152.67
