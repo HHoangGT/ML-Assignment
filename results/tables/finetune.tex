@@ -2,6 +2,7 @@
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{Fine-tuning against the linear probe on the same labelled images, in percent. Values: mean and standard deviation over the seeds. Difference: paired over the seeds that both have, with the 95\% bootstrap interval over the test images (bursts on Paddy Doctor). Seed std: standard deviation of the difference over the seeds, which the interval does not cover. LR: peak learning rate in units of 1e-4, chosen on 20\% of the labelled images of seed 0.}
 \label{tab:finetune}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrrrr}
 \toprule
 Dataset & Backbone & Labels & LR (1e-4) & Linear probe & Fine-tuning & Difference & Seed std \\
@@ -30,4 +31,5 @@ Paddy Doctor & DINOv2 ViT-B/14 & 1\% & -- & 50.5 $\pm$ 2.6 & -- & -- & -- \\
  & Supervised ResNet-50 & 100\% & -- & 77.2 & -- & -- & -- \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}

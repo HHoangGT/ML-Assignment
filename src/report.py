@@ -1,6 +1,7 @@
 """Every table and figure of the report, from the files in results/ alone.
 
-Tables go to results/tables as CSV and LaTeX (booktabs), figures to results/figures as PDF and PNG.
+Tables go to results/tables as CSV and LaTeX (packages booktabs and adjustbox), figures to results/figures as PDF
+and PNG.
 """
 
 import json
@@ -60,6 +61,7 @@ def write_table(name: str, rows: list[dict], caption: str) -> None:
         r"\centering\small\setlength{\tabcolsep}{4pt}",
         rf"\caption{{{tex(caption)}}}",
         rf"\label{{tab:{name}}}",
+        r"\begin{adjustbox}{max width=\linewidth}",
         rf"\begin{{tabular}}{{{''.join('l' if text else 'r' for text in is_text)}}}",
         r"\toprule",
         " & ".join(map(tex, table.columns)) + r" \\",
@@ -67,6 +69,7 @@ def write_table(name: str, rows: list[dict], caption: str) -> None:
         *lines,
         r"\bottomrule",
         r"\end{tabular}",
+        r"\end{adjustbox}",
         r"\end{table}",
     ]
     (RESULTS / "tables" / f"{name}.tex").write_text("\n".join(document) + "\n")
@@ -175,6 +178,10 @@ def few_label_table(few_label: pd.DataFrame, intervals: pd.DataFrame) -> None:
 def finetune_table(finetune: pd.DataFrame, few_label: pd.DataFrame, intervals: pd.DataFrame) -> None:
     keys = ["dataset", "backbone", "fraction"]
     runs = dict(list(finetune.groupby(keys)))
+    for (dataset, backbone, fraction), run in runs.items():
+        score = ("score", dataset, backbone, "finetune", fraction)
+        if score not in intervals.index or intervals.loc[score, "seeds"] != len(run):
+            raise ValueError(f"run intervals.py first: results/intervals.csv is older than the runs of {score[1:]}")
     probes = few_label.query("method == 'linear_probe'").groupby(keys)["value"]
     rows = []
     for dataset in ("cifar100", "paddy"):
@@ -217,7 +224,8 @@ def ablation_table(intervals: pd.DataFrame) -> None:
             rows.append(row)
     caption = "Change of the linear probe, in points, when the default feature is replaced. Defaults: CLS token for "
     caption += "DINOv2, CLS token before the projection for CLIP, average pool for ResNet-50, none normalised. Mean "
-    caption += "over 3 seeds with the paired 95% bootstrap interval over the test images (bursts on Paddy Doctor)."
+    caption += "over 3 seeds with the paired 95% bootstrap interval over the test images (bursts on Paddy Doctor). "
+    caption += "The interval does not cover the choice of the labelled images."
     write_table("ablation", rows, caption)
 
 

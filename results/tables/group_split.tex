@@ -2,6 +2,7 @@
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{Macro F1 on Paddy Doctor, in percent, when single images, whole bursts or whole sessions are held out. A session is a pair of variety and age, as a stand-in for the capture session that the dataset does not record. Mean and standard deviation over 10 random splits. The differences carry the half width of the 95\% interval of Nadeau and Bengio (2003).}
 \label{tab:group_split}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
 Backbone & Images & Bursts & Sessions & Images $-$ bursts & Bursts $-$ sessions \\
@@ -13,4 +14,5 @@ SimCLR ResNet-50 & 81.4 $\pm$ 1.9 & 69.1 $\pm$ 2.1 & 25.3 $\pm$ 3.9 & 12.3 $\pm$
 Variety and age only & 33.9 $\pm$ 2.4 & 32.1 $\pm$ 3.2 & 1.8 $\pm$ 0.6 & 1.8 $\pm$ 4.7 & 30.3 $\pm$ 4.3 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}

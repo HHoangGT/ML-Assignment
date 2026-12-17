@@ -2,6 +2,7 @@
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{Image encoders, without a classification head, and the feature that is probed.}
 \label{tab:backbones}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrlr}
 \toprule
 Backbone & Pre-training & Parameters (M) & Feature & Size \\
@@ -14,4 +15,5 @@ Supervised ResNet-50 & ImageNet-1k with labels & 23.5 & average pool & 2048 \\
 SimCLR ResNet-50 & contrastive, ImageNet-1k without labels & 23.5 & average pool & 2048 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}

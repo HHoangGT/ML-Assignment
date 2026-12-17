@@ -1,6 +1,6 @@
 """The figures of the report, with the names, colours and markers that they share with the tables.
 
-Error bars: 95% bootstrap interval over the test images, except in group_split (standard deviation over 10 splits).
+results/figures/README.md has a caption for each figure and says what its error bars mean.
 """
 
 import matplotlib.pyplot as plt
@@ -78,9 +78,16 @@ def label_axis(ax: Axes) -> None:
 
 
 def draw_curve(ax: Axes, rows: pd.DataFrame, shift: float = 0, **look) -> None:
-    """Score against label fraction with the interval over the test images. shift separates the bars."""
+    """Score against label fraction. shift separates the bars.
+
+    The bars match the few_label table: the standard deviation over the labelled subsets at 1% and 10%, and the
+    interval over the test images at 100%, where the seeds share the training images.
+    """
     x = 100 * rows["fraction"] * 10**shift
-    ax.errorbar(x, rows["value"], [rows["value"] - rows["low"], rows["high"] - rows["value"]], elinewidth=1, **look)
+    is_full = rows["fraction"] == 1
+    below = rows["seed_std"].mask(is_full, rows["value"] - rows["low"])
+    above = rows["seed_std"].mask(is_full, rows["high"] - rows["value"])
+    ax.errorbar(x, rows["value"], [below, above], elinewidth=1, **look)
 
 
 def score_figures(scores: pd.DataFrame, zero_shot: pd.DataFrame) -> None:

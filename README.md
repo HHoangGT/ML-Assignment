@@ -1,6 +1,6 @@
 # Transfer learning with few labels
 
-This project compares four pretrained image encoders when only 1%, 10% or 100% of the training labels are available. It covers CLIP, DINOv2, SimCLR and a supervised ResNet-50, with linear probes, kNN, zero-shot prompts and fine-tuning. It also reproduces 27 published numbers and measures how far a random split overstates the results on photos of rice diseases.
+This project compares four pretrained image encoders when only 1%, 10% or 100% of the training labels are available. It covers CLIP, DINOv2, SimCLR and a supervised ResNet-50, with linear probes, kNN, zero-shot prompts and fine-tuning. It also repeats 27 published numbers, of which 23 agree within 1 point, and measures how far a random split overstates the results on photos of rice diseases.
 
 ## Set up
 
@@ -43,14 +43,23 @@ To rebuild them from the stored results, run one script. It needs no GPU and no 
 uv run src/report.py
 ```
 
-The tables go to `results/tables` as CSV and LaTeX. The figures go to `results/figures` as PDF and PNG.
+The tables go to `results/tables` as CSV and LaTeX. The LaTeX tables need the packages `booktabs` and `adjustbox`. The figures go to `results/figures` as PDF and PNG, next to a [caption for each](results/figures/README.md).
 
 ## Run the experiments again
 
-Every script skips the runs that are already in `results/`. To repeat a run, first delete its row or its JSON file. Run the scripts in this order:
+Every script skips the runs that are already in `results/`. The test predictions are not part of this repository, and `src/intervals.py` needs them. On a fresh clone, delete the stored runs first:
+
+```bash
+rm -r results/few_label.csv results/ablation.csv results/finetune
+```
+
+To repeat the other experiments as well, also delete `reproduction.csv`, `zero_shot.csv` and `group_split.csv`. `src/extract.py` skips the features that exist in `data/embeddings`.
+
+Run the scripts in this order:
 
 | Script | What it does | Output in `results/` |
 |---|---|---|
+| `src/splits.py` | Counts the images of every labelled subset | `label_subsets.csv` |
 | `src/extract.py` | Stores the features of every dataset and encoder | `extraction/` |
 | `src/reproduce.py` | Repeats 21 published linear-probe numbers | `reproduction.csv`, `reproduction_summary.csv` |
 | `src/zeroshot.py` | Repeats 6 published zero-shot numbers of CLIP and tests it on Paddy Doctor | `zero_shot.csv` |

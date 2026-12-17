@@ -16,7 +16,7 @@ from paths import PREDICTIONS, RESULTS
 
 DATASETS = ["cifar10", "cifar100", "pets", "paddy"]
 NEIGHBOURS = ["dinov2_vitb14", "clip_vitb16", "sup_rn50", "simclr_rn50"]  # each is compared with the next one
-RESAMPLES = 1000
+RESAMPLES = 10_000
 CONFUSION_OF = {"backbone": "dinov2_vitb14", "dataset": "paddy", "method": "linear_probe", "fraction": 1.0}
 
 Cell = tuple[str, str, float]  # backbone, method, fraction
