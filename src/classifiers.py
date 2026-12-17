@@ -39,8 +39,8 @@ STEPS_PER_DECADE = 8
 CLIP_LAMBDAS = np.logspace(-6, 6, 12 * STEPS_PER_DECADE + 1)  # CLIP Appendix A.3
 
 
-def _to_gpu(x: np.ndarray) -> torch.Tensor:
-    return torch.tensor(x, device="cuda", dtype=torch.float64)
+def _to_gpu(x: np.ndarray, dtype: torch.dtype) -> torch.Tensor:
+    return torch.tensor(x, device="cuda", dtype=dtype)
 
 
 @dataclass(frozen=True)
@@ -50,20 +50,22 @@ class LogReg:
 
     def predict(self, x: np.ndarray) -> np.ndarray:
         with sklearn.config_context(array_api_dispatch=True):
-            return self.model.predict(_to_gpu(x)).cpu().numpy()
+            return self.model.predict(_to_gpu(x, self.model.coef_.dtype)).cpu().numpy()
 
 
-def fit_logreg(x: np.ndarray, y: np.ndarray, C: float) -> LogReg:
+def fit_logreg(x: np.ndarray, y: np.ndarray, C: float, dtype: torch.dtype = torch.float64) -> LogReg:
     with sklearn.config_context(array_api_dispatch=True):
         model = LogisticRegression(C=C, max_iter=MAX_ITER, tol=GRADIENT_TOLERANCE / len(x))
-        model.fit(_to_gpu(x), torch.tensor(y, device="cuda"))
+        model.fit(_to_gpu(x, dtype), torch.tensor(y, device="cuda"))
     return LogReg(model, hit_max_iter=int(model.n_iter_.max()) >= MAX_ITER)
 
 
 def _validation_score(
     x: np.ndarray, y: np.ndarray, fit: np.ndarray, val: np.ndarray, C: float, metric: Metric
 ) -> float:
-    return score(metric, y[val], fit_logreg(x[fit], y[fit], C).predict(x[val]))
+    # float32 is 5 to 17 times faster on the GPU. Near the best C of CLIP ViT-B/16 on CIFAR-100 the
+    # validation accuracy differs by 0.02 to 0.04 points. The model that is reported uses float64.
+    return score(metric, y[val], fit_logreg(x[fit], y[fit], C, torch.float32).predict(x[val]))
 
 
 def _best_C(evaluate: Callable[[float], float], grid: Iterable[float]) -> float:
