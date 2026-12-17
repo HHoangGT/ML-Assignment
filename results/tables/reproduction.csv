@@ -1,0 +1,22 @@
+Paper,Backbone,Dataset,Ours,Reported,Difference
+"CLIP, Table 10",CLIP ViT-B/16,CIFAR-10,96.05 ± 0.17,96.2,-0.15
+"CLIP, Table 10",CLIP ViT-B/16,CIFAR-100,83.04 ± 0.07,83.1,-0.06
+"CLIP, Table 10",CLIP ViT-B/16,Oxford Pets,92.41 ± 0.45,93.1,-0.69
+"CLIP, Table 10",CLIP ViT-B/32,CIFAR-10,95.14 ± 0.04,95.1,+0.04
+"CLIP, Table 10",CLIP ViT-B/32,CIFAR-100,80.38 ± 0.17,80.5,-0.12
+"CLIP, Table 10",CLIP ViT-B/32,Oxford Pets,89.61 ± 0.15,90.0,-0.39
+"CLIP, Table 10",Supervised ResNet-50,CIFAR-10,91.74 ± 0.11,91.8,-0.06
+"CLIP, Table 10",Supervised ResNet-50,CIFAR-100,74.44 ± 0.13,74.5,-0.06
+"CLIP, Table 10",Supervised ResNet-50,Oxford Pets,91.93 ± 0.32,92.4,-0.47
+"DINOv2, Table 8",DINOv2 ViT-B/14,CIFAR-10,98.68 ± 0.06,98.7,-0.02
+"DINOv2, Table 8",DINOv2 ViT-B/14,CIFAR-100,91.28 ± 0.04,91.3,-0.02
+"DINOv2, Table 8",DINOv2 ViT-B/14,Oxford Pets,96.04 ± 0.05,96.2,-0.16
+"DINOv2, Table 8",DINOv2 ViT-S/14,CIFAR-10,97.60 ± 0.10,97.7,-0.10
+"DINOv2, Table 8",DINOv2 ViT-S/14,CIFAR-100,87.46 ± 0.04,87.5,-0.04
+"DINOv2, Table 8",DINOv2 ViT-S/14,Oxford Pets,94.81 ± 0.25,95.1,-0.29
+"SimCLR, Table B.5",SimCLR ResNet-50,CIFAR-10,91.23 ± 0.08,90.6,+0.63
+"SimCLR, Table B.5",SimCLR ResNet-50,CIFAR-100,73.60 ± 0.00,71.6,+2.00
+"SimCLR, Table B.5",SimCLR ResNet-50,Oxford Pets,82.94 ± 0.14,83.6,-0.66
+"SimCLR, Table B.5",Supervised ResNet-50,CIFAR-10,91.73 ± 0.10,93.6,-1.87
+"SimCLR, Table B.5",Supervised ResNet-50,CIFAR-100,74.40 ± 0.13,78.3,-3.90
+"SimCLR, Table B.5",Supervised ResNet-50,Oxford Pets,91.96 ± 0.31,91.5,+0.46

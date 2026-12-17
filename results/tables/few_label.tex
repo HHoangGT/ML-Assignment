@@ -1,0 +1,46 @@
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Frozen features with 1\%, 10\% and 100\% of the labels, in percent. At 1\% and 10\%: mean and standard deviation over 3 labelled subsets. At 100\% all seeds share the training images, so the brackets hold the 95\% bootstrap interval over the test images (over the bursts on Paddy Doctor).}
+\label{tab:few_label}
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Method & Backbone & 1\% & 10\% & 100\% \\
+\midrule
+CIFAR-10 & Linear probe & DINOv2 ViT-B/14 & 97.8 $\pm$ 0.1 & 98.4 $\pm$ 0.0 & 98.7 [98.5, 98.9] \\
+ & Linear probe & CLIP ViT-B/16 & 93.1 $\pm$ 0.7 & 94.8 $\pm$ 0.1 & 96.0 [95.6, 96.4] \\
+ & Linear probe & Supervised ResNet-50 & 83.7 $\pm$ 1.0 & 88.7 $\pm$ 0.0 & 91.8 [91.2, 92.3] \\
+ & Linear probe & SimCLR ResNet-50 & 81.8 $\pm$ 0.4 & 87.9 $\pm$ 0.2 & 90.9 [90.4, 91.5] \\
+ & kNN & DINOv2 ViT-B/14 & 96.6 $\pm$ 0.1 & 98.2 $\pm$ 0.1 & 98.7 [98.5, 98.9] \\
+ & kNN & CLIP ViT-B/16 & 91.3 $\pm$ 0.3 & 92.9 $\pm$ 0.1 & 94.6 [94.1, 95.0] \\
+ & kNN & Supervised ResNet-50 & 80.8 $\pm$ 0.3 & 85.9 $\pm$ 0.2 & 89.5 [88.8, 90.1] \\
+ & kNN & SimCLR ResNet-50 & 75.3 $\pm$ 0.3 & 81.6 $\pm$ 0.5 & 86.8 [86.2, 87.5] \\
+\midrule
+CIFAR-100 & Linear probe & DINOv2 ViT-B/14 & 80.5 $\pm$ 0.4 & 88.4 $\pm$ 0.2 & 91.2 [90.7, 91.8] \\
+ & Linear probe & CLIP ViT-B/16 & 62.7 $\pm$ 0.6 & 77.0 $\pm$ 0.2 & 82.5 [81.8, 83.2] \\
+ & Linear probe & Supervised ResNet-50 & 47.7 $\pm$ 1.1 & 65.8 $\pm$ 0.3 & 74.3 [73.4, 75.1] \\
+ & Linear probe & SimCLR ResNet-50 & 40.7 $\pm$ 1.6 & 61.8 $\pm$ 0.6 & 73.5 [72.6, 74.4] \\
+ & kNN & DINOv2 ViT-B/14 & 76.7 $\pm$ 0.5 & 86.1 $\pm$ 0.2 & 90.1 [89.6, 90.7] \\
+ & kNN & CLIP ViT-B/16 & 50.6 $\pm$ 1.8 & 68.4 $\pm$ 0.2 & 76.1 [75.3, 77.0] \\
+ & kNN & Supervised ResNet-50 & 42.7 $\pm$ 0.2 & 59.8 $\pm$ 0.4 & 69.0 [68.2, 70.0] \\
+ & kNN & SimCLR ResNet-50 & 34.6 $\pm$ 0.7 & 50.4 $\pm$ 0.3 & 61.7 [60.9, 62.6] \\
+\midrule
+Oxford Pets & Linear probe & DINOv2 ViT-B/14 & 78.5 $\pm$ 3.4 & 92.6 $\pm$ 0.6 & 96.1 [95.5, 96.7] \\
+ & Linear probe & CLIP ViT-B/16 & 46.2 $\pm$ 2.7 & 83.5 $\pm$ 1.1 & 93.0 [92.2, 93.7] \\
+ & Linear probe & Supervised ResNet-50 & 69.0 $\pm$ 4.3 & 88.1 $\pm$ 0.8 & 92.3 [91.4, 93.1] \\
+ & Linear probe & SimCLR ResNet-50 & 33.7 $\pm$ 2.4 & 69.0 $\pm$ 1.3 & 82.9 [81.7, 84.0] \\
+ & kNN & DINOv2 ViT-B/14 & 79.1 $\pm$ 3.3 & 90.5 $\pm$ 0.9 & 94.4 [93.7, 95.1] \\
+ & kNN & CLIP ViT-B/16 & 42.8 $\pm$ 2.2 & 70.6 $\pm$ 1.5 & 85.1 [84.1, 86.2] \\
+ & kNN & Supervised ResNet-50 & 71.4 $\pm$ 3.5 & 87.5 $\pm$ 0.9 & 90.3 [89.5, 91.1] \\
+ & kNN & SimCLR ResNet-50 & 35.2 $\pm$ 2.4 & 58.3 $\pm$ 1.0 & 70.2 [68.7, 71.6] \\
+\midrule
+Paddy Doctor & Linear probe & DINOv2 ViT-B/14 & 50.5 $\pm$ 2.6 & 71.1 $\pm$ 1.1 & 81.7 [77.7, 86.2] \\
+ & Linear probe & CLIP ViT-B/16 & 43.0 $\pm$ 2.0 & 66.5 $\pm$ 2.8 & 78.8 [75.2, 82.0] \\
+ & Linear probe & Supervised ResNet-50 & 41.3 $\pm$ 1.3 & 59.7 $\pm$ 0.7 & 77.2 [72.4, 81.0] \\
+ & Linear probe & SimCLR ResNet-50 & 35.9 $\pm$ 2.0 & 58.1 $\pm$ 0.7 & 72.0 [68.2, 76.4] \\
+ & kNN & DINOv2 ViT-B/14 & 48.4 $\pm$ 0.5 & 72.5 $\pm$ 1.7 & 86.2 [81.8, 91.5] \\
+ & kNN & CLIP ViT-B/16 & 39.2 $\pm$ 1.9 & 59.8 $\pm$ 0.3 & 78.8 [74.3, 84.1] \\
+ & kNN & Supervised ResNet-50 & 36.0 $\pm$ 1.7 & 60.2 $\pm$ 2.4 & 79.6 [75.4, 84.4] \\
+ & kNN & SimCLR ResNet-50 & 33.8 $\pm$ 2.7 & 63.5 $\pm$ 2.1 & 82.2 [76.6, 88.8] \\
+\bottomrule
+\end{tabular}
+\end{table}

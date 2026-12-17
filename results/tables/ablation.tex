@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Change of the linear probe, in points, when the default feature is replaced. Defaults: CLS token for DINOv2, CLS token before the projection for CLIP, average pool for ResNet-50, none normalised. Mean over 3 seeds with the paired 95\% bootstrap interval over the test images (bursts on Paddy Doctor).}
+\label{tab:ablation}
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Backbone & Feature & 1\% & 10\% & 100\% \\
+\midrule
+CIFAR-10 & DINOv2 ViT-B/14 & L2 normalised & 0.0 [0.0, $+$0.1] & 0.0 [0.0, $+$0.1] & 0.0 [$-$0.1, 0.0] \\
+ & DINOv2 ViT-B/14 & CLS + mean patch & $+$0.1 [0.0, $+$0.2] & $+$0.1 [0.0, $+$0.1] & 0.0 [0.0, $+$0.1] \\
+ & CLIP ViT-B/16 & L2 normalised & $-$0.1 [$-$0.2, $-$0.1] & $+$0.1 [0.0, $+$0.1] & $+$0.1 [0.0, $+$0.1] \\
+ & CLIP ViT-B/16 & after projection & $-$0.1 [$-$0.2, 0.0] & $-$0.1 [$-$0.2, 0.0] & $-$0.2 [$-$0.3, $-$0.1] \\
+ & Supervised ResNet-50 & L2 normalised & $+$0.5 [$+$0.3, $+$0.7] & $+$0.1 [0.0, $+$0.2] & $+$0.1 [$-$0.1, $+$0.2] \\
+ & SimCLR ResNet-50 & L2 normalised & $+$0.7 [$+$0.5, $+$1.0] & $+$0.1 [$-$0.1, $+$0.2] & $+$0.1 [$-$0.1, $+$0.2] \\
+\midrule
+CIFAR-100 & DINOv2 ViT-B/14 & L2 normalised & $+$0.1 [$-$0.1, $+$0.2] & 0.0 [$-$0.2, $+$0.1] & $+$0.1 [$-$0.1, $+$0.3] \\
+ & DINOv2 ViT-B/14 & CLS + mean patch & $+$0.4 [$+$0.2, $+$0.6] & $+$0.3 [$+$0.2, $+$0.5] & $+$0.4 [$+$0.2, $+$0.6] \\
+ & CLIP ViT-B/16 & L2 normalised & 0.0 [$-$0.1, $+$0.1] & $+$0.2 [$-$0.1, $+$0.4] & $+$0.4 [$+$0.2, $+$0.5] \\
+ & CLIP ViT-B/16 & after projection & $-$0.7 [$-$1.0, $-$0.4] & $-$0.5 [$-$0.8, $-$0.3] & $-$0.6 [$-$0.9, $-$0.3] \\
+ & Supervised ResNet-50 & L2 normalised & $+$0.9 [$+$0.6, $+$1.1] & $+$0.3 [0.0, $+$0.5] & $-$0.1 [$-$0.3, $+$0.2] \\
+ & SimCLR ResNet-50 & L2 normalised & $+$1.1 [$+$0.9, $+$1.4] & $+$0.3 [$+$0.1, $+$0.6] & $-$0.4 [$-$0.8, $-$0.1] \\
+\midrule
+Oxford Pets & DINOv2 ViT-B/14 & L2 normalised & $+$0.8 [$+$0.5, $+$1.1] & $-$0.3 [$-$0.5, $-$0.1] & 0.0 [$-$0.1, 0.0] \\
+ & DINOv2 ViT-B/14 & CLS + mean patch & $-$1.4 [$-$1.8, $-$1.1] & $-$0.1 [$-$0.4, $+$0.1] & $-$0.2 [$-$0.4, 0.0] \\
+ & CLIP ViT-B/16 & L2 normalised & $+$1.5 [$+$0.8, $+$2.1] & $+$0.1 [0.0, $+$0.2] & 0.0 [$-$0.1, $+$0.2] \\
+ & CLIP ViT-B/16 & after projection & $-$3.0 [$-$3.5, $-$2.5] & $-$1.7 [$-$2.2, $-$1.3] & $-$0.3 [$-$0.7, $+$0.1] \\
+ & Supervised ResNet-50 & L2 normalised & $+$1.2 [$+$0.6, $+$1.8] & $+$0.6 [$+$0.3, $+$0.9] & $+$0.1 [$-$0.2, $+$0.3] \\
+ & SimCLR ResNet-50 & L2 normalised & $+$2.1 [$+$1.5, $+$2.8] & $+$0.9 [$+$0.5, $+$1.3] & $+$0.4 [0.0, $+$0.7] \\
+\midrule
+Paddy Doctor & DINOv2 ViT-B/14 & L2 normalised & $+$0.6 [$-$0.6, $+$2.1] & 0.0 [$-$0.4, $+$0.4] & $+$0.1 [$-$0.5, $+$0.7] \\
+ & DINOv2 ViT-B/14 & CLS + mean patch & $+$0.1 [$-$1.4, $+$1.4] & $+$1.3 [$+$0.2, $+$2.4] & $+$1.5 [$+$0.6, $+$2.3] \\
+ & CLIP ViT-B/16 & L2 normalised & $+$0.1 [$-$1.0, $+$1.3] & $-$0.6 [$-$1.1, $-$0.1] & $-$0.5 [$-$1.2, 0.0] \\
+ & CLIP ViT-B/16 & after projection & $-$1.4 [$-$3.2, $+$0.5] & $-$1.8 [$-$2.8, $-$1.0] & $-$1.3 [$-$2.5, $-$0.1] \\
+ & Supervised ResNet-50 & L2 normalised & $-$0.3 [$-$1.0, $+$0.6] & $+$0.6 [$+$0.2, $+$1.1] & $-$0.5 [$-$1.3, $+$0.1] \\
+ & SimCLR ResNet-50 & L2 normalised & 0.0 [$-$2.1, $+$2.3] & $-$0.1 [$-$0.9, $+$0.7] & $-$0.5 [$-$1.7, $+$0.4] \\
+\bottomrule
+\end{tabular}
+\end{table}
