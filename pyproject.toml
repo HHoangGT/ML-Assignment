@@ -9,6 +9,7 @@ dependencies = [
     "clip",
     "dinov2",
     "scikit-learn>=1.9",  # LogisticRegression on the GPU needs its array API support
+    "threadpoolctl",
     "pandas",
     "matplotlib",
     "pyyaml",
