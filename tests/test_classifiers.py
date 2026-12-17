@@ -1,0 +1,92 @@
+import math
+
+import numpy as np
+import pytest
+from sklearn.linear_model import LogisticRegression
+
+import classifiers
+from classifiers import CLIP_LAMBDAS, cross_validate, fit_logreg, search_clip, search_grid
+
+
+def blobs(n: int, dim: int, n_classes: int, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    rng = np.random.default_rng(seed)
+    y = rng.permutation(np.arange(n) % n_classes)
+    centres = rng.normal(size=(n_classes, dim))
+    return (centres[y] + 1.5 * rng.normal(size=(n, dim))).astype(np.float32), y
+
+
+@pytest.mark.parametrize("C", [1e-3, 0.316, 100])
+def test_gpu_fit_equals_cpu_fit(C: float) -> None:
+    x, y = blobs(1500, 20, 5)
+    gpu = fit_logreg(x[:1000], y[:1000], C)
+    cpu = LogisticRegression(C=C, max_iter=1000).fit(x[:1000].astype(np.float64), y[:1000])
+    np.testing.assert_allclose(gpu.model.coef_.cpu().numpy(), cpu.coef_, atol=1e-5)
+    np.testing.assert_array_equal(gpu.predict(x[1000:]), cpu.predict(x[1000:].astype(np.float64)))
+
+
+def test_fit_reports_when_the_solver_hits_max_iter(monkeypatch: pytest.MonkeyPatch) -> None:
+    x, y = blobs(200, 20, 5)
+    assert not fit_logreg(x, y, 1.0).hit_max_iter
+    monkeypatch.setattr(classifiers, "MAX_ITER", 2)
+    assert fit_logreg(x, y, 1.0).hit_max_iter
+
+
+def record_fits(monkeypatch: pytest.MonkeyPatch) -> list[dict]:
+    """Replace the solver. Column 0 of x must hold the row number."""
+    fits: list[dict] = []
+
+    class Fake:
+        def __init__(self, x: np.ndarray, y: np.ndarray, C: float) -> None:
+            self.record = {"C": C, "fit": x[:, 0].astype(int)}
+            fits.append(self.record)
+
+        def predict(self, x: np.ndarray) -> np.ndarray:
+            self.record["val"] = x[:, 0].astype(int)
+            return np.zeros(len(x), dtype=np.int64)
+
+    monkeypatch.setattr(classifiers, "fit_logreg", Fake)
+    return fits
+
+
+@pytest.mark.parametrize("peak", range(len(CLIP_LAMBDAS)))
+def test_search_clip_finds_every_grid_peak_in_15_fits(
+    peak: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    evaluated = []
+
+    def smooth_score(x, y, fit, val, C, metric) -> float:
+        evaluated.append(C)
+        return -abs(math.log10(1 / C) - math.log10(CLIP_LAMBDAS[peak]))
+
+    monkeypatch.setattr(classifiers, "_validation_score", smooth_score)
+    best = search_clip(np.zeros((20, 1)), np.arange(20) % 2, 0, "accuracy")
+    assert best == pytest.approx(1 / CLIP_LAMBDAS[peak])
+    assert len(evaluated) <= 15
+
+
+def test_validation_rows_are_never_fitted(monkeypatch: pytest.MonkeyPatch) -> None:
+    fits = record_fits(monkeypatch)
+    x, y = np.arange(100.0)[:, None], np.arange(100) % 4
+    search_clip(x, y, 0, "accuracy")
+    search_grid(x, y, 0, [0.1, 1.0], "accuracy")
+    cross_validate(x, y, 0, [0.1, 1.0], "accuracy")
+    for f in fits:
+        assert sorted([*f["fit"], *f["val"]]) == list(range(100))
+
+
+def test_ties_prefer_the_stronger_regularisation(monkeypatch: pytest.MonkeyPatch) -> None:
+    record_fits(monkeypatch)
+    x, y = np.arange(40.0)[:, None], np.arange(40) % 4
+    assert search_clip(x, y, 0, "accuracy") == pytest.approx(1e-6)
+    assert search_grid(x, y, 0, [1.0, 0.1, 10.0], "accuracy") == 0.1
+    assert cross_validate(x, y, 0, [1.0, 0.1, 10.0], "accuracy") == 0.1
+
+
+@pytest.mark.parametrize(("smallest_class", "folds"), [(1, 2), (3, 3), (8, 5)])
+def test_folds_follow_the_smallest_class(
+    smallest_class: int, folds: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fits = record_fits(monkeypatch)
+    y = np.repeat([0, 1], [10, smallest_class])
+    cross_validate(np.arange(float(len(y)))[:, None], y, 0, [1.0], "accuracy")
+    assert len(fits) == folds
