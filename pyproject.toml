@@ -6,10 +6,9 @@ requires-python = "==3.11.*"
 dependencies = [
     "torch",
     "torchvision",
-    "timm",
     "clip",
     "dinov2",
-    "scikit-learn",
+    "scikit-learn>=1.9",  # LogisticRegression on the GPU needs its array API support
     "pandas",
     "matplotlib",
     "pyyaml",
