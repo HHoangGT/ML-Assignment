@@ -17,20 +17,11 @@ from tables import finished, record
 
 
 def build_prompts(
-    classes: Sequence[str],
-    templates: Sequence[str],
-    class_names: Sequence[str] = (),
-    class_prompts: dict[str, str] | None = None,
+    classes: Sequence[str], templates: Sequence[str], class_prompts: dict[str, str]
 ) -> list[list[str]]:
-    """Prompts of each class, in label order.
-
-    class_names: another spelling of the classes, in any order.
-    class_prompts: classes whose prompt does not follow the templates.
-    """
-    spelling = {name.lower(): name for name in class_names or classes}
-    fixed = class_prompts or {}
+    """Prompts of each class, in label order. class_prompts replaces the templates for the classes it names."""
     return [
-        [fixed[name]] if name in fixed else [template.format(spelling[name.lower()]) for template in templates]
+        [class_prompts[name]] if name in class_prompts else [template.format(name) for template in templates]
         for name in classes
     ]
 
@@ -63,9 +54,7 @@ def main() -> None:
                 run = {"backbone": backbone, "dataset": name, "prompts": prompt_set}
                 if finished("zero_shot", run):
                     continue
-                prompts = build_prompts(
-                    dataset.classes, templates, settings.get("class_names", ()), settings.get("class_prompts")
-                )
+                prompts = build_prompts(dataset.classes, templates, settings.get("class_prompts", {}))
                 weights = class_weights([model.encode_text(clip.tokenize(texts).to("cuda")) for texts in prompts])
                 predictions = classify(features, weights)
 

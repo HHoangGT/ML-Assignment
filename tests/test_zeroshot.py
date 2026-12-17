@@ -3,17 +3,9 @@ import torch
 from zeroshot import build_prompts, class_weights, classify
 
 
-def test_prompts_follow_the_label_order_and_the_given_spelling() -> None:
-    prompts = build_prompts(
-        ["Abyssinian", "American Bulldog", "Bengal"],
-        ["a {}.", "the {}."],
-        class_names=["Abyssinian", "Bengal", "american bulldog"],
-    )
-    assert prompts == [
-        ["a Abyssinian.", "the Abyssinian."],
-        ["a american bulldog.", "the american bulldog."],
-        ["a Bengal.", "the Bengal."],
-    ]
+def test_prompts_follow_the_label_order() -> None:
+    prompts = build_prompts(["Bengal", "Abyssinian"], ["a {}.", "the {}."], {})
+    assert prompts == [["a Bengal.", "the Bengal."], ["a Abyssinian.", "the Abyssinian."]]
 
 
 def test_a_class_can_have_its_own_prompt() -> None:
