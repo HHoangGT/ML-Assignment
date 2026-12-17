@@ -1,0 +1,17 @@
+datasets: [cifar100, paddy]
+fractions: [0.01, 0.1, 1.0]
+seeds: [0, 1, 2]
+batch_size: 64
+steps: {0.01: 500, 0.1: 2000, 1.0: 5000}
+workers: 16
+backbones:
+  dinov2_vitb14: {datasets: [cifar100, paddy], learning_rates: [3.0e-5, 1.0e-4, 3.0e-4]}
+  clip_vitb16: {datasets: [cifar100, paddy], learning_rates: [3.0e-5, 1.0e-4, 3.0e-4]}
+  sup_rn50: {datasets: [cifar100, paddy], learning_rates: [0.001, 0.0035, 0.0125]}
+  scratch_rn50:
+    datasets: [cifar100]
+    # After 1,000 steps on 100% of the labels, the tuning holdout of seed 0 gave 14% at 0.004, 15% at
+    # 0.0125, 9% at 0.025, 2% at 0.05 and 2% at 0.1.
+    learning_rates: [0.004, 0.0125, 0.04]
+    # SimCLR Appendix B.8.1 trains from random weights for twice as many steps as it fine-tunes.
+    steps: {0.01: 1000, 0.1: 4000, 1.0: 10000}
