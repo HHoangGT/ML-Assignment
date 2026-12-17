@@ -1,4 +1,4 @@
-datasets: [cifar10, cifar100, pets]
+datasets: [cifar10, cifar100, pets, paddy]
 backbones: [clip_vitb16, clip_vitb32, dinov2_vitb14, dinov2_vits14, simclr_rn50, sup_rn50]
 batch_size: 256
 workers: 16

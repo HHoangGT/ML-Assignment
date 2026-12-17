@@ -1,0 +1,14 @@
+{
+  "backbone": "clip_vitb32",
+  "dataset": "paddy",
+  "parameters": 87849216,
+  "feature_dims": {
+    "pre_proj": 768,
+    "post_proj": 512
+  },
+  "images": 10333,
+  "seconds": 16.1,
+  "images_per_second": 641.3,
+  "peak_gpu_memory_mib": 1084,
+  "gpu": "NVIDIA RTX A6000"
+}
