@@ -1,4 +1,4 @@
-"""Linear probes of few_label.py on changed features: another CLIP layer, patch tokens, L2 normalisation.
+"""Linear probes of few_label.py on changed features: after the CLIP projection, with patch tokens, L2 normalised.
 
 The unchanged features are the linear_probe rows of results/few_label.csv.
 """
