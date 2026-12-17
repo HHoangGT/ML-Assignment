@@ -58,7 +58,7 @@ def write_table(name: str, rows: list[dict], caption: str) -> None:
     is_text = [table[column].astype(str).str.contains("[A-Za-z]").any() for column in table]
     document = [
         r"\begin{table}[t]",
-        r"\centering\small\setlength{\tabcolsep}{4pt}",
+        r"\centering\small\setlength{\tabcolsep}{4pt}\setlength{\belowcaptionskip}{6pt}",
         rf"\caption{{{tex(caption)}}}",
         rf"\label{{tab:{name}}}",
         r"\begin{adjustbox}{max width=\linewidth}",
