@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from hashlib import md5
 from pathlib import Path
 
 import numpy as np
@@ -53,11 +54,16 @@ def _pets() -> Dataset:
 
 
 def paddy_metadata() -> pd.DataFrame:
-    """train.csv in file order (image_id, label, variety, age), plus the part each image belongs to.
+    """train.csv in file order (image_id, label, variety, age), plus the path and part of each image.
 
     The rows with split == "train" are aligned with Dataset.train, and the same holds for "test".
     """
     table = pd.read_csv(RAW_DATA / "paddy" / "train.csv")
+    folder = RAW_DATA / "paddy" / "train_images"
+    table["path"] = [folder / label / image_id for label, image_id in zip(table["label"], table["image_id"])]
+    # 74 files are exact copies of another one. Split at random, 24 test images would also be in train.
+    digests = table["path"].map(lambda path: md5(path.read_bytes()).hexdigest())
+    table = table[~digests.duplicated()].reset_index(drop=True)
     # Kaggle publishes no labels for its test images, so 20% of the labelled ones become the test set.
     _, test = holdout(table["label"].to_numpy(), 0.2, seed=0)
     table["split"] = "train"
@@ -71,11 +77,7 @@ def _paddy() -> Dataset:
 
     def part(split: str) -> ImageSet:
         rows = table[table["split"] == split]
-        images = [
-            RAW_DATA / "paddy" / "train_images" / label / image_id
-            for label, image_id in zip(rows["label"], rows["image_id"])
-        ]
-        return ImageSet(images, rows["label"].map(folders.index).to_numpy(dtype=np.int64))
+        return ImageSet(rows["path"].tolist(), rows["label"].map(folders.index).to_numpy(dtype=np.int64))
 
     return Dataset(
         name="paddy",
