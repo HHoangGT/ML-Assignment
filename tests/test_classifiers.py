@@ -6,7 +6,16 @@ from scipy.special import softmax
 from sklearn.linear_model import LogisticRegression
 
 import classifiers
-from classifiers import CLIP_LAMBDAS, cross_validate, fit_logreg, knn_predict, search_clip, search_grid
+from classifiers import (
+    CLIP_LAMBDAS,
+    fit_logreg,
+    knn_predict,
+    search_clip,
+    search_grid,
+    select_C,
+    select_k,
+    validation_splits,
+)
 
 
 def blobs(n: int, dim: int, n_classes: int, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
@@ -71,7 +80,7 @@ def test_validation_rows_are_never_fitted(monkeypatch: pytest.MonkeyPatch) -> No
     x, y = np.arange(100.0)[:, None], np.arange(100) % 4
     search_clip(x, y, 0, "accuracy")
     search_grid(x, y, 0, [0.1, 1.0], "accuracy")
-    cross_validate(x, y, 0, [0.1, 1.0], "accuracy")
+    select_C(x, y, 0, "accuracy")
     for f in fits:
         assert sorted([*f["fit"], *f["val"]]) == list(range(100))
 
@@ -81,17 +90,29 @@ def test_ties_prefer_the_stronger_regularisation(monkeypatch: pytest.MonkeyPatch
     x, y = np.arange(40.0)[:, None], np.arange(40) % 4
     assert search_clip(x, y, 0, "accuracy") == pytest.approx(1e-6)
     assert search_grid(x, y, 0, [1.0, 0.1, 10.0], "accuracy") == 0.1
-    assert cross_validate(x, y, 0, [1.0, 0.1, 10.0], "accuracy") == 0.1
+    assert select_C(x, y, 0, "accuracy") == pytest.approx(1e-6)
 
 
-@pytest.mark.parametrize(("smallest_class", "folds"), [(1, 2), (3, 3), (8, 5)])
-def test_folds_follow_the_smallest_class(
-    smallest_class: int, folds: int, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    fits = record_fits(monkeypatch)
-    y = np.repeat([0, 1], [10, smallest_class])
-    cross_validate(np.arange(float(len(y)))[:, None], y, 0, [1.0], "accuracy")
-    assert len(fits) == folds
+@pytest.mark.parametrize(("smallest_class", "folds"), [(1, 0), (2, 2), (3, 3), (8, 5), (9_000, 1)])
+def test_number_of_validation_splits(smallest_class: int, folds: int) -> None:
+    y = np.repeat([0, 1], [smallest_class + 10, smallest_class])
+    splits = validation_splits(y, 0)
+    assert len(splits) == folds
+    for fit, val in splits:
+        assert sorted([*fit, *val]) == list(range(len(y)))
+        assert set(y[fit]) == set(y[val]) == {0, 1}
+
+
+def test_one_image_per_class_uses_the_fixed_hyperparameters() -> None:
+    x, y = np.eye(5, dtype=np.float32), np.arange(5)
+    assert select_C(x, y, 0, "accuracy") == 1.0
+    assert select_k(x, y, 0, "accuracy") == 1
+
+
+def test_select_k_avoids_the_nearest_neighbour_when_labels_are_noisy() -> None:
+    x, y = blobs(600, 8, 3)
+    noisy = np.where(np.random.default_rng(1).random(600) < 0.3, (y + 1) % 3, y)
+    assert select_k(x, noisy, 0, "accuracy") > 1
 
 
 def test_knn_equals_direct_implementation() -> None:

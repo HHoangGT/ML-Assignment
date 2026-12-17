@@ -1,6 +1,6 @@
 """Logistic regression, regularisation search and kNN on frozen embeddings.
 
-Every search breaks ties in favour of the stronger regularisation (smaller C).
+Every search breaks ties in favour of the stronger regularisation (smaller C) or the smaller k.
 """
 
 import os
@@ -27,6 +27,9 @@ MAX_ITER = 1000  # CLIP Appendix A.3; dinov2/eval/log_regression.py
 GRADIENT_TOLERANCE = 1e-4
 HOLDOUT_FRACTION = 0.1
 MAX_FOLDS = 5
+MAX_ROWS_FOR_FOLDS = 10_000
+FEW_LABEL_CS = np.logspace(-6, 5, 12)
+FEW_LABEL_KS = (1, 5, 10, 20)
 KNN_TEMPERATURE = 0.07  # dinov2/eval/knn.py
 KNN_BATCH = 1024
 
@@ -98,20 +101,42 @@ def search_grid(
     return _best_C(lambda C: _validation_score(x, y, fit, val, C, metric), grid)
 
 
-def cross_validate(
-    x: np.ndarray, y: np.ndarray, seed: int, grid: Sequence[float], metric: Metric
-) -> float:
-    """Best C by mean validation score over stratified folds; on a tie, the smallest C.
+def validation_splits(y: np.ndarray, seed: int) -> list[tuple[np.ndarray, np.ndarray]]:
+    """(fit, validation) rows inside a labelled subset. Empty when a class has a single image.
 
-    The number of folds is the size of the smallest class, limited to 2..5. With one
-    image in every class no split exists and scikit-learn raises ValueError.
+    Stratified folds, as many as the smallest class has images, at most 5. Larger subsets use one
+    10% holdout, like the papers.
     """
-    n_splits = int(np.clip(np.unique(y, return_counts=True)[1].min(), 2, MAX_FOLDS))
-    folds = list(StratifiedKFold(n_splits, shuffle=True, random_state=seed).split(x, y))
+    smallest_class = np.unique(y, return_counts=True)[1].min()
+    if smallest_class < 2:
+        return []
+    if len(y) > MAX_ROWS_FOR_FOLDS:
+        return [holdout(y, HOLDOUT_FRACTION, seed)]
+    folds = StratifiedKFold(min(smallest_class, MAX_FOLDS), shuffle=True, random_state=seed)
+    return list(folds.split(y, y))
+
+
+def select_C(x: np.ndarray, y: np.ndarray, seed: int, metric: Metric) -> float:
+    """C of FEW_LABEL_CS with the best mean validation score, or 1 when no validation is possible."""
+    splits = validation_splits(y, seed)
+    if not splits:
+        return 1.0
     return _best_C(
-        lambda C: np.mean([_validation_score(x, y, fit, val, C, metric) for fit, val in folds]),
-        grid,
+        lambda C: np.mean([_validation_score(x, y, fit, val, C, metric) for fit, val in splits]),
+        FEW_LABEL_CS,
     )
+
+
+def select_k(x: np.ndarray, y: np.ndarray, seed: int, metric: Metric) -> int:
+    """k of FEW_LABEL_KS with the best mean validation score, or 1 when no validation is possible."""
+    splits = validation_splits(y, seed)
+    if not splits:
+        return 1
+    scores: dict[int, list[float]] = {k: [] for k in FEW_LABEL_KS}
+    for fit, val in splits:
+        for k, predictions in knn_predict(x[fit], y[fit], x[val], FEW_LABEL_KS, y.max() + 1).items():
+            scores[k].append(score(metric, y[val], predictions))
+    return max(FEW_LABEL_KS, key=lambda k: np.mean(scores[k]))
 
 
 def knn_predict(
