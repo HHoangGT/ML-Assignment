@@ -1,6 +1,6 @@
 # Transfer learning with few labels
 
-This project compares four pretrained image encoders (CLIP, DINOv2, SimCLR and a supervised ResNet-50) when only 1%, 10% or 100% of the training labels are available. It uses linear probes, kNN, zero-shot CLIP and fine-tuning on CIFAR-10, CIFAR-100, Oxford-IIIT Pets and Paddy Doctor. The report is [report/report.pdf](report/report.pdf).
+This project compares four pretrained image encoders (CLIP, DINOv2, SimCLR and a supervised ResNet-50) when only 1%, 10% or 100% of the training labels are available. It uses linear probes, kNN, zero-shot CLIP and fine-tuning on CIFAR-10, CIFAR-100, Oxford-IIIT Pets and Paddy Doctor. The report is [report/report.pdf](report/report.pdf). The slides are [report/slides.pdf](report/slides.pdf), and the recorded talk is on [Google Drive](https://drive.google.com/file/d/1LR-cqtG7i1jXaTGrv57rXwZ2mDqLKO9B/view).
 
 ## Requirements
 
