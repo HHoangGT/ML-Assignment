@@ -12,3 +12,4 @@ results/figures/*
 !results/figures/README.md
 report/*
 !report/report.pdf
+!report/slides.pdf
