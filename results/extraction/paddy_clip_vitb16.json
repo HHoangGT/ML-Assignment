@@ -7,8 +7,8 @@
     "post_proj": 512
   },
   "images": 10333,
-  "seconds": 37.2,
-  "images_per_second": 277.9,
-  "peak_gpu_memory_mib": 2845,
+  "seconds": 40.2,
+  "images_per_second": 256.8,
+  "peak_gpu_memory_mib": 2846,
   "gpu": "NVIDIA RTX A6000"
 }
