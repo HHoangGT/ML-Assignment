@@ -2,6 +2,16 @@
 
 This project compares four pretrained image encoders when only 1%, 10% or 100% of the training labels are available. It covers CLIP, DINOv2, SimCLR and a supervised ResNet-50, with linear probes, kNN, zero-shot prompts and fine-tuning. It also repeats 27 published numbers, of which 23 agree within 1 point, and measures how far a random split overstates the results on photos of rice diseases.
 
+## Main results
+
+The tables are in `results/tables`. Scores are accuracy in percent, mean per-class accuracy on Oxford Pets.
+
+- **Frozen features with 1% of the labels.** The DINOv2 linear probe leads on all four datasets. On CIFAR-100 it scores 80.5, against 62.7 for CLIP, 47.7 for the supervised ResNet-50 and 40.7 for SimCLR.
+- **Fine-tuning.** It beats the linear probe in all 18 cells that have both. With all labels on Paddy Doctor, DINOv2 reaches 91.0 (probe 81.7), CLIP 89.8 (78.8) and the supervised ResNet-50 88.0 (77.2).
+- **Published numbers.** 23 of 27 agree within 1 point. The three SimCLR Table B.5 cells that differ more agree within 0.9 points with the values that Ericsson et al. (2021) measured for SimCLR and a supervised ResNet-50.
+- **Random splits on Paddy Doctor.** The macro F1 of DINOv2 falls from 89.7 with random photos held out to 81.2 with whole bursts and 41.7 with whole sessions.
+- **Zero-shot CLIP on Paddy Doctor.** ViT-B/16 scores 7.1%, below the 10% of a random guess.
+
 ## Set up
 
 You need Linux, an NVIDIA GPU with 12 GB of memory, about 20 GB of disk space, and [uv](https://docs.astral.sh/uv/).
@@ -70,7 +80,7 @@ Run the scripts in this order:
 | `src/intervals.py` | Computes confidence intervals from the stored predictions | `intervals.csv`, `datasets.csv`, `paddy_confusion.csv` |
 | `src/report.py` | Writes every table and figure | `tables/`, `figures/` |
 
-On a shared RTX A6000, `finetune.py` takes about 30 hours and the other scripts about 14 hours together. Two processes can share the work of `finetune.py`:
+On a shared RTX A6000, `finetune.py` takes about 18 GPU hours and the other scripts about 14 hours together. Two processes can share the work of `finetune.py`, which then ends in about 9.5 hours:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 uv run src/finetune.py --backbones dinov2_vitb14 sup_rn50
@@ -87,6 +97,7 @@ To run the tests, use `uv run pytest`. They need a GPU.
 - **Uncertainty.** At 100% of the labels all seeds train on the same images. The tables then show an interval over the test images instead of the spread over the seeds.
 - **Paddy Doctor.** The photos were taken in bursts, so the split keeps each burst on one side. One group of 269 look-alike photos makes up 13% of the test set. The dataset records no capture session, so a pair of variety and age stands in for it.
 - **Fairness.** DINOv2 and CLIP saw far more images before this project than SimCLR and the supervised ResNet-50. Their lead does not come from the training method alone.
+- **Learning rates.** Fine-tuning chooses its rate on seed 0 only. On Paddy Doctor that choice holds out single photos, not bursts. With whole bursts held out at 10% of the labels, all three encoders chose another rate, and the test accuracy changed by +0.5 to +1.1 points.
 - **Times.** The GPUs were shared with other jobs, so every time is an upper bound.
 
 ## Sources
