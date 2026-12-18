@@ -7,3 +7,6 @@ model/
 .venv/
 __pycache__/
 .pytest_cache/
+results/tables/
+results/figures/*
+!results/figures/README.md

@@ -10,4 +10,4 @@ PREDICTIONS = ROOT / "data" / "predictions"  # test predictions of every run, wr
 PRETRAINED = ROOT / "model" / "pretrained"  # downloaded weights
 CHECKPOINTS = ROOT / "model" / "checkpoints"  # written by finetune.py
 CONFIGS = ROOT / "configs"
-RESULTS = ROOT / "results"  # tables and figures, tracked by git
+RESULTS = ROOT / "results"  # results of every run, tracked by git. report.py writes untracked tables and figures here

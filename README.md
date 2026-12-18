@@ -4,7 +4,7 @@ This project compares four pretrained image encoders when only 1%, 10% or 100% o
 
 ## Main results
 
-The tables are in `results/tables`. Scores are accuracy in percent, mean per-class accuracy on Oxford Pets.
+To write the tables to `results/tables`, run `uv run src/report.py`. Scores are accuracy in percent, mean per-class accuracy on Oxford Pets.
 
 - **Frozen features with 1% of the labels.** The DINOv2 linear probe leads on all four datasets. On CIFAR-100 it scores 80.5, against 62.7 for CLIP, 47.7 for the supervised ResNet-50 and 40.7 for SimCLR.
 - **Fine-tuning.** It beats the linear probe in all 18 cells that have both. With all labels on Paddy Doctor, DINOv2 reaches 91.0 (probe 81.7), CLIP 89.8 (78.8) and the supervised ResNet-50 88.0 (77.2).
@@ -45,9 +45,9 @@ You need Linux, an NVIDIA GPU with 12 GB of memory, about 20 GB of disk space, a
 	uv run src/fetch_paddy.py
 	```
 
-## Rebuild the tables and figures
+## Build the tables and figures
 
-To rebuild them from the stored results, run one script. It needs no GPU and no dataset.
+The tables and figures are not part of this repository. To build them from the stored results, run one script. It needs no GPU and no dataset.
 
 ```bash
 uv run src/report.py
