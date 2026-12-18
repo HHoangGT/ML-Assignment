@@ -123,7 +123,9 @@ setuptools==84.2.1
 sympy==1.14.0
     # via torch
 threadpoolctl==3.8.0
-    # via scikit-learn
+    # via
+    #   few-label-ssl
+    #   scikit-learn
 torch==2.15.0
     # via
     #   clip

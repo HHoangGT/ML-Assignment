@@ -1,0 +1,6 @@
+Backbone,Images,Bursts,Sessions,Images − bursts,Bursts − sessions
+DINOv2 ViT-B/14,89.7 ± 1.0,81.2 ± 2.1,41.7 ± 5.8,8.6 ± 2.8,39.5 ± 7.2
+CLIP ViT-B/16,83.7 ± 1.6,76.3 ± 2.2,39.7 ± 4.6,7.4 ± 3.2,36.6 ± 6.5
+Supervised ResNet-50,84.3 ± 1.3,73.0 ± 1.7,29.7 ± 3.1,11.3 ± 2.9,43.3 ± 3.9
+SimCLR ResNet-50,81.4 ± 1.9,69.1 ± 2.1,25.3 ± 3.9,12.3 ± 3.8,43.8 ± 5.9
+Variety and age only,33.9 ± 2.4,32.1 ± 3.2,1.8 ± 0.6,1.8 ± 4.7,30.3 ± 4.3

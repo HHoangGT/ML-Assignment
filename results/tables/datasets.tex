@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}\setlength{\belowcaptionskip}{6pt}
+\caption{Datasets, test metric and number of labelled images at each label fraction. The subsets of seeds 0, 1 and 2 have equal sizes. The test images of Paddy Doctor come from 1010 bursts.}
+\label{tab:datasets}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrlrrrlr}
+\toprule
+Dataset & Classes & Metric & Train 1\% & Train 10\% & Train 100\% & Per class at 1\% & Test \\
+\midrule
+CIFAR-10 & 10 & accuracy & 500 & 5000 & 50000 & 50 & 10000 \\
+CIFAR-100 & 100 & accuracy & 500 & 5000 & 50000 & 5 & 10000 \\
+Oxford Pets & 37 & mean per-class accuracy & 37 & 369 & 3680 & 1 & 3669 \\
+Paddy Doctor & 10 & accuracy & 84 & 825 & 8266 & 3 to 14 & 2067 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}\setlength{\belowcaptionskip}{6pt}
+\caption{Image encoders, without a classification head, and the feature that is probed.}
+\label{tab:backbones}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrlr}
+\toprule
+Backbone & Pre-training & Parameters (M) & Feature & Size \\
+\midrule
+DINOv2 ViT-B/14 & self-supervised, 142M images & 86.6 & CLS & 768 \\
+DINOv2 ViT-S/14 & self-supervised, 142M images & 22.1 & CLS & 384 \\
+CLIP ViT-B/16 & contrastive, 400M image-text pairs & 86.2 & CLS before projection & 768 \\
+CLIP ViT-B/32 & contrastive, 400M image-text pairs & 87.8 & CLS before projection & 768 \\
+Supervised ResNet-50 & ImageNet-1k with labels & 23.5 & average pool & 2048 \\
+SimCLR ResNet-50 & contrastive, ImageNet-1k without labels & 23.5 & average pool & 2048 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
