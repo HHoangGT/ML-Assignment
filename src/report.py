@@ -180,7 +180,8 @@ def finetune_table(finetune: pd.DataFrame, few_label: pd.DataFrame, intervals: p
     runs = dict(list(finetune.groupby(keys)))
     for (dataset, backbone, fraction), run in runs.items():
         score = ("score", dataset, backbone, "finetune", fraction)
-        if score not in intervals.index or intervals.loc[score, "seeds"] != len(run):
+        stored = intervals.loc[score] if score in intervals.index else None
+        if stored is None or stored["seeds"] != len(run) or abs(stored["value"] - run["value"].mean()) > 1e-3:
             raise ValueError(f"run intervals.py first: results/intervals.csv is older than the runs of {score[1:]}")
     probes = few_label.query("method == 'linear_probe'").groupby(keys)["value"]
     rows = []
